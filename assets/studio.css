@@ -70,7 +70,7 @@ h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.12;letter-spacing:-.04em;font-
 .tool-media video{opacity:0;transition:opacity .4s}.tool.playing video{opacity:1}
 .tool:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(15,21,28,.94),rgba(15,21,28,0) 50%)}
 .tool-text{position:absolute;z-index:3;left:1.3rem;right:1.3rem;bottom:1.2rem}
-.tool h3{font-size:1.3rem;letter-spacing:-.02em}.tool-big h3{font-size:1.8rem}
+.tool h3{font-size:1.3rem;letter-spacing:-.02em}.tool h3:after{content:" ↗";color:var(--accent);opacity:0;transition:opacity .3s}.tool:hover h3:after,.tool:focus-visible h3:after{opacity:1}.store{margin-top:1.6rem}.tool-big h3{font-size:1.8rem}
 .tool p{margin-top:.35rem;color:#c3ccd5;font-size:.92rem;line-height:1.55;max-width:26rem}
 @media(hover:hover){.tool:not(.tool-big) p{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .5s var(--ease)}.tool:not(.tool-big):hover p,.tool:not(.tool-big):focus-visible p{opacity:1;transform:none}.tool:not(.tool-big):after{opacity:.6;transition:opacity .35s}.tool:not(.tool-big):hover:after{opacity:1}}
 .tool-big{grid-column:span 2;grid-row:span 2}.tool-wide{grid-column:span 2;aspect-ratio:auto}.tool-wide .tool-media img{object-position:center 30%}
