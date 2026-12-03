@@ -101,35 +101,23 @@ if (renderer) {
   const zTex = new THREE.CanvasTexture(zc);
   const zzz = [0, 1, 2].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: zTex, transparent: true, depthWrite: false })); scene.add(s); return s; });
 
-  // ---------- fuller background: mid buttes, cacti, rocks, fireflies ----------
+  // ---------- far silhouettes (past the fog, so drawn without it) + soft round fireflies ----------
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const midMat = new THREE.MeshStandardMaterial({ color: '#8f4a34', roughness: 1, flatShading: true });
-  for (let i = 0; i < 14; i++) { // a nearer ring of mesas, left out of the camera's front corridor
-    const a = rnd(-Math.PI, 0) + (i % 2 ? .2 : -.2), r = rnd(38, 85), h = rnd(4, 11), w = rnd(5, 11);
-    const b = new THREE.Mesh(new THREE.CylinderGeometry(w * .75, w, h, 6), midMat);
-    b.position.set(Math.cos(a) * r, h / 2 - .6, Math.sin(a) * r - 10); b.rotation.y = rnd(0, 3); scene.add(b);
+  const farMat = new THREE.MeshBasicMaterial({ color: '#2a2133', fog: false });
+  for (let i = 0; i < 22; i++) {
+    const a = rnd(-Math.PI, .2), r = rnd(300, 380), h = rnd(10, 34), w = rnd(18, 46);
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(w * rnd(.55, .85), w, h, 6), farMat);
+    b.position.set(Math.cos(a) * r, h / 2 - 2, Math.sin(a) * r); b.rotation.y = rnd(0, 3); scene.add(b);
   }
-  const cactusMat = new THREE.MeshStandardMaterial({ color: '#3f5a3a', roughness: .9, flatShading: true });
-  const cactus = s => {
-    const c = new THREE.Group(), arm = (x, y, h) => {
-      const up = new THREE.Mesh(new THREE.CapsuleGeometry(.16 * s, h, 3, 8), cactusMat); up.position.set(x, y + h / 2, 0); c.add(up);
-      const el = new THREE.Mesh(new THREE.CapsuleGeometry(.14 * s, Math.abs(x) * .7, 3, 8), cactusMat); el.rotation.z = Math.PI / 2; el.position.set(x / 2, y, 0); c.add(el);
-    };
-    const trunk = new THREE.Mesh(new THREE.CapsuleGeometry(.26 * s, 2.4 * s, 4, 10), cactusMat); trunk.position.y = 1.4 * s; c.add(trunk);
-    arm(.55 * s, rnd(.9, 1.3) * s, rnd(.6, 1) * s); if (Math.random() < .7) arm(-.5 * s, rnd(1.1, 1.6) * s, rnd(.5, .9) * s);
-    return c;
-  };
-  const place = (o, minR, maxR) => {
-    do { const a = rnd(0, Math.PI * 2), r = rnd(minR, maxR); o.position.set(Math.cos(a) * r, -.1, Math.sin(a) * r); }
-    while (o.position.z > 0 && Math.abs(o.position.x + 2) < 12); // keep the camera's view of the mesa clear
-    o.rotation.y = rnd(0, 6); scene.add(o); return o; };
-  for (let i = 0; i < 26; i++) place(cactus(rnd(.7, 1.4)), 7, 45);
-  const rockMat = new THREE.MeshStandardMaterial({ color: '#7a4232', roughness: 1, flatShading: true });
-  for (let i = 0; i < 60; i++) { const s = rnd(.2, 1.1), r = place(new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), rockMat), 4, 40); r.scale.y = rnd(.5, .9); r.position.y = s * .2; }
-  const flyGeo = new THREE.BufferGeometry(), fp = [];
-  for (let i = 0; i < 90; i++) fp.push(rnd(-14, 14), rnd(.4, 6), rnd(-10, 12));
+  const fc = document.createElement('canvas'); fc.width = fc.height = 64;
+  const fx = fc.getContext('2d'), fg = fx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  fg.addColorStop(0, 'rgba(255,255,255,1)'); fg.addColorStop(.35, 'rgba(255,255,255,.45)'); fg.addColorStop(1, 'rgba(255,255,255,0)');
+  fx.fillStyle = fg; fx.fillRect(0, 0, 64, 64);
+  const flyGeo = new THREE.BufferGeometry(), fp = [], fcol = [], tint = ['#ffd27a', '#ffb36b', '#d8f08a', '#ffe7a8'].map(c => new THREE.Color(c));
+  for (let i = 0; i < 70; i++) { fp.push(rnd(-14, 14), rnd(.4, 6), rnd(-10, 12)); const c = tint[i % tint.length]; fcol.push(c.r, c.g, c.b); }
   flyGeo.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
-  const flies = new THREE.Points(flyGeo, new THREE.PointsMaterial({ color: '#ffc874', size: .09, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending }));
+  flyGeo.setAttribute('color', new THREE.Float32BufferAttribute(fcol, 3));
+  const flies = new THREE.Points(flyGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(fc), vertexColors: true, size: .22, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending }));
   scene.add(flies);
 
   // ---------- models ----------
