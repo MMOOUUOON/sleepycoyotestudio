@@ -1,72 +1,59 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="게임과 블렌더 도구를 만드는 인디 스튜디오, Sleepy Coyote Studio의 공식 웹사이트입니다."><meta name="theme-color" content="#0f151c"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; upgrade-insecure-requests"><title>Sleepy Coyote Studio</title>
-<link rel="icon" href="assets/favicon.png"><link rel="preload" as="image" href="assets/coyote-hero.webp"><link rel="stylesheet" href="assets/studio.css"></head><body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<div class="progress" aria-hidden="true"></div>
-<header class="site-header"><nav class="wrap nav" aria-label="주요 메뉴"><a class="brand" href="#top"><img src="assets/sc-mark.webp" alt="" width="256" height="225">Sleepy Coyote</a><div class="nav-links"><a href="#game">게임</a><a href="#tools">블렌더 도구</a><a href="#contact">문의</a><a href="./privacy/">개인정보처리방침</a></div></nav></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Sleepy Coyote Studio is a tiny indie studio making games and Blender tools. Now building Gearheart: Rebuild the Tower."><meta name="theme-color" content="#0d131d"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; media-src 'self'; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests"><title>Sleepy Coyote Studio</title>
+<link rel="icon" href="assets/favicon.png"><link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="loader" id="loader" aria-hidden="true"><span>Waking up the desert</span></div>
+<header class="site-header"><nav class="nav" aria-label="Main"><a class="brand" href="#top"><img src="assets/sc-mark.webp" alt="" width="256" height="225">Sleepy Coyote</a><div class="nav-links"><a href="#games">Games</a><a href="#tools">Tools</a><a href="#finale">Contact</a><a class="nav-cta" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">Store</a></div></nav></header>
 <main id="main">
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero-art"><img src="assets/coyote-hero.webp" alt="달빛 아래 붉은 바위 위에서 잠든 코요테" width="1672" height="941" fetchpriority="high"></div>
-  <div class="wrap hero-inner">
-    <p class="kicker">Sleepy Coyote Studio</p>
-    <h1 id="hero-title"><span>잠들기 아까운</span><span>게임을 만듭니다.</span></h1>
-    <p class="hero-copy">오래 머물고 싶은 세계와 손끝에 남는 플레이 감각, 그리고 그걸 만드는 도구까지 직접 만드는 작은 인디 스튜디오입니다.</p>
-    <div class="cta-row"><a class="button primary magnetic" href="#game">게임 보기</a><a class="button ghost magnetic" href="#contact">문의하기</a></div>
-  </div>
+  <p class="hero-kicker">Indie games &amp; Blender tools</p>
+  <h1 id="hero-title" class="display"><span>Games too good</span><span>to sleep on.</span></h1>
+  <p class="hero-hint">Keep scrolling. He's a light sleeper.</p>
 </section>
 
-<section class="game" id="game" aria-labelledby="game-title">
-  <div class="wrap">
-    <div class="banner reveal"><img src="assets/gearheart-banner.webp" alt="Gearheart: Rebuild the Tower 게임 아트" width="1920" height="1080" loading="lazy"></div>
-    <div class="game-body">
-      <div class="game-title reveal">
-        <img class="app-icon" src="assets/gearheart-icon.webp" alt="기어하트 앱 아이콘" width="512" height="512" loading="lazy">
-        <div><p class="status">개발 중 · Android</p><h2 id="game-title">기어하트: 재건의 탑</h2></div>
+<section class="manifesto" id="about" aria-label="About the studio">
+  <div class="sticky"><p class="scrub" id="scrub">We're a tiny indie studio. We build worlds you want to stay up late in, and the Blender tools we make them with.</p></div>
+</section>
+
+<section class="games" id="games" aria-labelledby="games-title">
+  <div class="sticky">
+    <article class="panel game-panel">
+      <img class="app-icon" src="assets/gearheart-icon.webp" alt="Gearheart app icon" width="512" height="512" loading="lazy">
+      <p class="label">Now building</p>
+      <h2 id="games-title" class="display">Gearheart</h2>
+      <p class="sub">Rebuild the Tower</p>
+      <p class="copy">A hero-collecting mobile RPG set in a broken steampunk sky. Gather heroes, grow them while you rest, and climb a tower that never stops fighting back.</p>
+      <ul class="tags"><li>Mobile RPG</li><li>Hero collection</li><li>Idle progression</li><li>Android</li></ul>
+      <div class="shots">
+        <img src="assets/gearheart-v3-01_titan.webp" alt="Gearheart battle against a titan" width="1080" height="1920" loading="lazy">
+        <img src="assets/gearheart-v3-03_summon.webp" alt="Gearheart hero summon screen" width="1080" height="1920" loading="lazy">
+        <img src="assets/gearheart-v3-02_airship.webp" alt="Gearheart airship adventure screen" width="1080" height="1920" loading="lazy">
+        <img src="assets/gearheart-v3-07_defense.webp" alt="Gearheart deck defense battle" width="1080" height="1920" loading="lazy">
       </div>
-      <div class="game-text reveal">
-        <p class="lead">위기에 놓인 세계에서 영웅을 모으고, 성장시키고, 끝없이 이어지는 전투에 도전하는 모바일 RPG입니다.</p>
-        <p class="body">개성 있는 영웅을 수집하고 조합해 나만의 전투 흐름을 만들어요. 방치 보상부터 수집과 성장, 전략적인 전투까지 한 번의 여정 안에서 이어집니다.</p>
-        <ul class="tags"><li>Mobile RPG</li><li>Hero Collection</li><li>Idle Progression</li></ul>
-      </div>
-    </div>
-  </div>
-  <div class="wrap gallery-head" id="gallery"><p class="note">스크린샷을 끌어서 넘기고, 누르면 크게 볼 수 있어요.</p></div>
-  <div class="gallery" aria-label="기어하트 스크린샷">
-    <button class="shot" type="button" data-full="assets/gearheart-v3-01_titan.webp" data-caption="탑을 지키는 거신"><img src="assets/gearheart-v3-01_titan.webp" alt="거대한 적과 맞서는 기어하트 전투 화면" loading="lazy" width="1080" height="1920" draggable="false"></button>
-    <button class="shot" type="button" data-full="assets/gearheart-v3-02_airship.webp" data-caption="공중전함을 재건하라"><img src="assets/gearheart-v3-02_airship.webp" alt="비공정이 있는 기어하트 모험 화면" loading="lazy" width="1080" height="1920" draggable="false"></button>
-    <button class="shot" type="button" data-full="assets/gearheart-v3-03_summon.webp" data-caption="새 영웅을 만나는 소환"><img src="assets/gearheart-v3-03_summon.webp" alt="새 영웅을 소환하는 기어하트 화면" loading="lazy" width="1080" height="1920" draggable="false"></button>
-    <button class="shot" type="button" data-full="assets/gearheart-v3-04_hero.webp" data-caption="각성으로 더 강해져요"><img src="assets/gearheart-v3-04_hero.webp" alt="영웅 성장 정보가 보이는 기어하트 화면" loading="lazy" width="1080" height="1920" draggable="false"></button>
-    <button class="shot" type="button" data-full="assets/gearheart-v3-05_offline.webp" data-caption="쉬는 동안에도 성장"><img src="assets/gearheart-v3-05_offline.webp" alt="쉬는 동안 쌓인 보상을 받는 기어하트 화면" loading="lazy" width="1080" height="1920" draggable="false"></button>
-    <button class="shot" type="button" data-full="assets/gearheart-v3-06_merge.webp" data-caption="장비를 모아 합성"><img src="assets/gearheart-v3-06_merge.webp" alt="장비를 합성하는 기어하트 화면" loading="lazy" width="1080" height="1920" draggable="false"></button>
-    <button class="shot" type="button" data-full="assets/gearheart-v3-07_defense.webp" data-caption="해적을 막아내는 방어 전투"><img src="assets/gearheart-v3-07_defense.webp" alt="해적과 싸우는 기어하트 방어 전투 화면" loading="lazy" width="1080" height="1920" draggable="false"></button>
-    <button class="shot" type="button" data-full="assets/gearheart-v3-08_story.webp" data-caption="세계의 이야기"><img src="assets/gearheart-v3-08_story.webp" alt="폭풍 속 탑이 보이는 기어하트 이야기 장면" loading="lazy" width="1080" height="1920" draggable="false"></button>
+      <a class="btn" href="https://www.bilibili.com/video/BV19x1XzNEKv/" target="_blank" rel="noopener">Watch the trailer</a>
+    </article>
   </div>
 </section>
 
 <section class="tools" id="tools" aria-labelledby="tools-title">
-  <div class="wrap">
-    <h2 id="tools-title" class="reveal">게임을 만들다 생긴<br>블렌더 도구들</h2>
-    <p class="tools-lead reveal">작업하면서 직접 필요했던 기능을 애드온으로 만들어 공개하고 있어요.</p>
-    <a class="button ghost magnetic store reveal" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">스토어 전체 보기</a>
-    <div class="tool-grid">
-      <a class="tool tool-big reveal" href="https://sleepycoyotestudio.gumroad.com/l/hgjxhe" target="_blank" rel="noopener"><div class="tool-media"><img src="assets/tool-shapeforge.webp" alt="ShapeForge 대표 이미지" width="720" height="720" loading="lazy"><video src="assets/tool-shapeforge.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="tool-text"><h3>ShapeForge</h3><p>그리고, 밀어내고, 잘라내며 하드서피스 형태를 빠르게 잡는 모델링 도구.</p></div></a>
-      <a class="tool reveal" href="https://sleepycoyotestudio.gumroad.com/l/xcjkdz" target="_blank" rel="noopener"><div class="tool-media"><img src="assets/tool-painterly.webp" alt="Painterly Filter 대표 이미지" width="720" height="720" loading="lazy"></div><div class="tool-text"><h3>Painterly Filter</h3><p>렌더를 붓 자국이 살아 있는 유화 느낌으로.</p></div></a>
-      <a class="tool reveal" href="https://sleepycoyotestudio.gumroad.com/l/tbxepy" target="_blank" rel="noopener"><div class="tool-media"><img src="assets/tool-passextract.webp" alt="Pass Extract 대표 이미지" width="720" height="720" loading="lazy"></div><div class="tool-text"><h3>Pass Extract</h3><p>노멀, AO 같은 렌더 패스를 한 번에 뽑아내기.</p></div></a>
-      <a class="tool tool-wide reveal" href="https://sleepycoyotestudio.gumroad.com/l/izvvnn" target="_blank" rel="noopener"><div class="tool-media"><img src="assets/tool-jibung.webp" alt="Jibung 대표 이미지" width="720" height="720" loading="lazy"></div><div class="tool-text"><h3>Jibung</h3><p>면 하나로 팔작, 맞배, 한옥, 폐허 기와지붕까지.</p></div></a>
-    </div>
+  <h2 id="tools-title" class="display">Tools we<br>made for ourselves</h2>
+  <div class="tool-grid">
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/hgjxhe" target="_blank" rel="noopener"><img src="assets/tool-shapeforge.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">ShapeForge</span><span class="tool-copy">Draw, extrude and cut hard-surface shapes fast.</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/xcjkdz" target="_blank" rel="noopener"><img src="assets/tool-painterly.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Painterly Filter</span><span class="tool-copy">Turn renders into thick, brushy oil paint.</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/tbxepy" target="_blank" rel="noopener"><img src="assets/tool-passextract.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Pass Extract</span><span class="tool-copy">Pull normal, AO and other passes in one click.</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/izvvnn" target="_blank" rel="noopener"><img src="assets/tool-jibung.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Jibung</span><span class="tool-copy">Turn one face into a tiled hanok roof.</span></a>
   </div>
 </section>
 
-<section class="contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap contact-inner reveal">
-    <img class="contact-logo" src="assets/sc-logo.webp" alt="Sleepy Coyote Studio 로고" width="595" height="600" loading="lazy">
-    <h2 id="contact-title">함께 만들 이야기가 있나요?</h2>
-    <p class="lead">게임, 도구, 협업 문의는 이메일로 보내주세요.</p>
-    <a class="mail" href="mailto:hischmond@gmail.com?subject=Sleepy%20Coyote%20Studio%20inquiry">hischmond@gmail.com</a>
+<section class="finale" id="finale" aria-labelledby="finale-title">
+  <div class="finale-inner" id="finale-inner">
+    <h2 id="finale-title" class="display"><span>He's awake.</span></h2>
+    <p class="copy">So are we. Gearheart is coming to Android, and we're always up for a good idea.</p>
+    <div class="cta-row"><a class="btn" href="mailto:hischmond@gmail.com?subject=Hello%20Sleepy%20Coyote">Say hello</a><a class="btn ghost" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">Visit the store</a><button class="btn ghost" type="button" id="replay">Replay</button></div>
   </div>
+  <footer class="footer"><span>© <span id="year">2026</span> Sleepy Coyote Studio</span><a href="mailto:hischmond@gmail.com">hischmond@gmail.com</a><a href="./privacy/">Privacy</a></footer>
 </section>
 </main>
-<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Sleepy Coyote Studio</span><div class="footer-links"><a href="#top">맨 위로</a><a href="./privacy/">개인정보처리방침</a></div></div></footer>
-<dialog id="gallery-dialog" aria-labelledby="dialog-caption"><img class="dialog-image" id="dialog-image" alt=""><div class="dialog-bar"><span id="dialog-caption"></span><button class="close" type="button" id="close-dialog">닫기</button></div></dialog>
-<script src="assets/studio.js" defer></script></body></html>
+<script type="module" src="assets/app.js"></script></body></html>
