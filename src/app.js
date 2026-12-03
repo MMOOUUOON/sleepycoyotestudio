@@ -151,11 +151,11 @@ if (renderer) {
   // ---------- camera choreography: one keyframe per section ----------
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const keys = [
-    { el: '#top',    pos: V(-1.5, 3.6, 17), look: V(-4.2, 3.2, 0) },
-    { el: '#about',  pos: V(-5.5, 4.6, 8), look: V(-3.6, 3.1, 0) },
-    { el: '#games',  pos: V(2, 6.5, 16),   look: V(5.5, 8.5, -6) },
+    { el: '#top',    pos: V(-1.5, 3.6, 17), look: V(-4.2, 3.2, 0), tpos: V(1, 5, 17), tlook: V(.6, 6.2, 0) },
+    { el: '#about',  pos: V(-5.5, 4.6, 8), look: V(-3.6, 3.1, 0), tpos: V(-1.5, 5, 10), tlook: V(.2, 5.5, 0) },
+    { el: '#games',  pos: V(2, 6.5, 16),   look: V(5.5, 8.5, -6), tpos: V(4, 6, 16), tlook: V(6.5, 5, -4) },
     { el: '#tools',  pos: V(0, 12, 24),    look: V(0, 4, 0) },
-    { el: '#finale', pos: V(2.2, 3.6, 7.2), look: V(0, 3.0, 0) },
+    { el: '#finale', pos: V(2.2, 3.6, 7.2), look: V(0, 3.0, 0), tpos: V(0, 4.4, 10), tlook: V(0, 5.6, 1) },
   ].map(k => ({ ...k, node: $(k.el) }));
   let stops = [];
   const measure = () => {
@@ -189,15 +189,16 @@ if (renderer) {
     // camera between the two surrounding stops
     let i = 0; while (i < stops.length - 2 && y > stops[i + 1]) i++;
     const f = smooth(clamp01((y - stops[i]) / Math.max(1, stops[i + 1] - stops[i])));
-    wantPos.lerpVectors(keys[i].pos, keys[i + 1].pos, f);
-    wantLook.lerpVectors(keys[i].look, keys[i + 1].look, f);
+    const tl = camera.aspect < 1, P = k => tl && k.tpos || k.pos, L = k => tl && k.tlook || k.look; // phones get their own framing
+    wantPos.lerpVectors(P(keys[i]), P(keys[i + 1]), f);
+    wantLook.lerpVectors(L(keys[i]), L(keys[i + 1]), f);
     if (!calm) { wantPos.x += pointer.x * .8; wantPos.y -= pointer.y * .5; }
 
     // at the bottom: a slow push in on the sleeper, the closing words fade in
     const max = document.documentElement.scrollHeight - innerHeight, atEnd = y >= max - innerHeight * .25;
     finale.classList.toggle('show', atEnd);
     endT = atEnd ? endT + dt : 0;
-    if (endT > 0) { const k = smooth(clamp01(endT / 6)) * .6; const tall = camera.aspect < 1; wantPos.lerp(tall ? V(0, 3.6, 8.5) : V(-1.4, 3.3, 5.4), k); wantLook.lerp(tall ? V(0, 4.3, 1) : V(-1.7, 3.1, 1), k); }
+    if (endT > 0) { const k = smooth(clamp01(endT / 6)) * .6; const tall = camera.aspect < 1; wantPos.lerp(tall ? V(0, 4.2, 8.5) : V(-1.4, 3.3, 5.4), k); wantLook.lerp(tall ? V(0, 5.4, 1) : V(-1.7, 3.1, 1), k); }
     const a = calm ? 1 : 1 - Math.pow(.0015, dt);
     camPos.lerp(wantPos, a); camLook.lerp(wantLook, a);
     camera.position.copy(camPos); camera.lookAt(camLook);
