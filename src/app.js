@@ -8,7 +8,7 @@ const $ = s => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const smooth = t => t * t * (3 - 2 * t);
-const easeOutBack = t => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2);
+
 $('#year').textContent = new Date().getFullYear();
 
 // ---------- manifesto words light up with scroll (works without WebGL) ----------
@@ -101,11 +101,36 @@ if (renderer) {
   const zTex = new THREE.CanvasTexture(zc);
   const zzz = [0, 1, 2].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: zTex, transparent: true, depthWrite: false })); scene.add(s); return s; });
 
-  // puff of dust when he wakes
-  const puffGeo = new THREE.BufferGeometry(), puffN = 120, puffVel = [];
-  puffGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(puffN * 3), 3));
-  const puff = new THREE.Points(puffGeo, new THREE.PointsMaterial({ color: '#f0c49c', size: .12, transparent: true, opacity: 0, depthWrite: false }));
-  scene.add(puff);
+  // ---------- fuller background: mid buttes, cacti, rocks, fireflies ----------
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const midMat = new THREE.MeshStandardMaterial({ color: '#8f4a34', roughness: 1, flatShading: true });
+  for (let i = 0; i < 14; i++) { // a nearer ring of mesas, left out of the camera's front corridor
+    const a = rnd(-Math.PI, 0) + (i % 2 ? .2 : -.2), r = rnd(38, 85), h = rnd(4, 11), w = rnd(5, 11);
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(w * .75, w, h, 6), midMat);
+    b.position.set(Math.cos(a) * r, h / 2 - .6, Math.sin(a) * r - 10); b.rotation.y = rnd(0, 3); scene.add(b);
+  }
+  const cactusMat = new THREE.MeshStandardMaterial({ color: '#3f5a3a', roughness: .9, flatShading: true });
+  const cactus = s => {
+    const c = new THREE.Group(), arm = (x, y, h) => {
+      const up = new THREE.Mesh(new THREE.CapsuleGeometry(.16 * s, h, 3, 8), cactusMat); up.position.set(x, y + h / 2, 0); c.add(up);
+      const el = new THREE.Mesh(new THREE.CapsuleGeometry(.14 * s, Math.abs(x) * .7, 3, 8), cactusMat); el.rotation.z = Math.PI / 2; el.position.set(x / 2, y, 0); c.add(el);
+    };
+    const trunk = new THREE.Mesh(new THREE.CapsuleGeometry(.26 * s, 2.4 * s, 4, 10), cactusMat); trunk.position.y = 1.4 * s; c.add(trunk);
+    arm(.55 * s, rnd(.9, 1.3) * s, rnd(.6, 1) * s); if (Math.random() < .7) arm(-.5 * s, rnd(1.1, 1.6) * s, rnd(.5, .9) * s);
+    return c;
+  };
+  const place = (o, minR, maxR) => {
+    do { const a = rnd(0, Math.PI * 2), r = rnd(minR, maxR); o.position.set(Math.cos(a) * r, -.1, Math.sin(a) * r); }
+    while (o.position.z > 0 && Math.abs(o.position.x + 2) < 12); // keep the camera's view of the mesa clear
+    o.rotation.y = rnd(0, 6); scene.add(o); return o; };
+  for (let i = 0; i < 26; i++) place(cactus(rnd(.7, 1.4)), 7, 45);
+  const rockMat = new THREE.MeshStandardMaterial({ color: '#7a4232', roughness: 1, flatShading: true });
+  for (let i = 0; i < 60; i++) { const s = rnd(.2, 1.1), r = place(new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), rockMat), 4, 40); r.scale.y = rnd(.5, .9); r.position.y = s * .2; }
+  const flyGeo = new THREE.BufferGeometry(), fp = [];
+  for (let i = 0; i < 90; i++) fp.push(rnd(-14, 14), rnd(.4, 6), rnd(-10, 12));
+  flyGeo.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3));
+  const flies = new THREE.Points(flyGeo, new THREE.PointsMaterial({ color: '#ffc874', size: .09, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(flies);
 
   // ---------- models ----------
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
@@ -119,27 +144,18 @@ if (renderer) {
   };
 
   const MESA_H = 4, MESA_TOP = MESA_H * 0.66; // the rock's flat top, in world units
-  const clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 99); // keeps y < constant
-  // rock-coloured lid that hides the cut once the sleeper melts away
-  const cap = new THREE.Mesh(new THREE.CircleGeometry(1.7, 32).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#b65a3e', roughness: 1 })); cap.visible = false;
-  let mesa, airship, coyote, mixer, walk, sleeperHead = new THREE.Vector3(0, MESA_TOP + .55, 0);
+  let mesa, airship, sleeperHead = new THREE.Vector3(0, MESA_TOP + .55, 0);
 
-  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote_rig.glb'), load('assets/models/coyote_walk.glb')])
-    .then(([m, a, c, w]) => {
+  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb')])
+    .then(([m, a]) => {
       mesa = fit(m.scene, MESA_H);
-      mesa.traverse(o => { if (o.isMesh) { o.material.clippingPlanes = [clipPlane]; o.material.color.set('#e6cfc4'); o.material.side = THREE.DoubleSide; } });
+      mesa.traverse(o => { if (o.isMesh) o.material.color.set('#e6cfc4'); });
       const top = new THREE.Box3().setFromObject(mesa);
       sleeperHead.set((top.min.x + top.max.x) / 2 + .2, MESA_TOP + .7, (top.min.z + top.max.z) / 2);
       scene.add(mesa);
-      cap.position.set(sleeperHead.x - .2, MESA_TOP + .03, sleeperHead.z); scene.add(cap);
 
       airship = fit(a.scene, 3.6); const shipWrap = new THREE.Group(); shipWrap.add(airship); airship = shipWrap;
       airship.position.set(-60, 9, -6); scene.add(airship);
-
-      coyote = fit(c.scene, 0.95); const cWrap = new THREE.Group(); cWrap.add(coyote); coyote = cWrap;
-      coyote.position.set(0, MESA_TOP - .02, 0); coyote.visible = false; scene.add(coyote);
-      mixer = new THREE.AnimationMixer(c.scene);
-      walk = mixer.clipAction(w.animations[0]);
       document.body.classList.add('loaded');
     })
     .catch(err => { console.error(err); document.body.classList.add('loaded'); });
@@ -171,24 +187,7 @@ if (renderer) {
   addEventListener('resize', resize); resize();
   addEventListener('load', measure);
 
-  // ---------- finale: wake up + walk ----------
-  const finale = $('#finale-inner');
-  let wakeT = -1; // seconds since wake started, -1 = asleep
-  const wake = () => { if (wakeT < 0 && coyote) { wakeT = 0; resetPuff(); } };
-  const sleep = () => {
-    wakeT = -1; finale.classList.remove('show');
-    if (coyote) { coyote.visible = false; coyote.position.set(0, MESA_TOP - .02, 0); walk.stop(); }
-    clipPlane.constant = 99; puff.material.opacity = 0; cap.visible = false;
-  };
-  const resetPuff = () => {
-    const p = puffGeo.attributes.position; puffVel.length = 0;
-    for (let i = 0; i < puffN; i++) {
-      p.setXYZ(i, sleeperHead.x + (Math.random() - .5) * .6, MESA_TOP + .2 + Math.random() * .3, sleeperHead.z + (Math.random() - .5) * .6);
-      puffVel.push(new THREE.Vector3((Math.random() - .5) * 1.6, Math.random() * 1.4 + .3, (Math.random() - .5) * 1.6));
-    }
-    p.needsUpdate = true;
-  };
-  $('#replay').addEventListener('click', () => { sleep(); setTimeout(wake, 400); });
+  const finale = $('#finale-inner'); let endT = 0;
 
   // ---------- loop ----------
   const clock = new THREE.Clock();
@@ -206,8 +205,11 @@ if (renderer) {
     wantLook.lerpVectors(keys[i].look, keys[i + 1].look, f);
     if (!calm) { wantPos.x += pointer.x * .8; wantPos.y -= pointer.y * .5; }
 
-    // finale camera push while he walks
-    if (wakeT >= 0) { const k = smooth(clamp01((wakeT - .5) / 5)); const tall = camera.aspect < 1; wantPos.lerp(tall ? V(0, 3.6, 8.5) : V(-1.4, 3.3, 5.4), k); wantLook.lerp(tall ? V(0, 4.3, 1) : V(-1.7, 3.1, 1), k); }
+    // at the bottom: a slow push in on the sleeper, the closing words fade in
+    const max = document.documentElement.scrollHeight - innerHeight, atEnd = y >= max - innerHeight * .25;
+    finale.classList.toggle('show', atEnd);
+    endT = atEnd ? endT + dt : 0;
+    if (endT > 0) { const k = smooth(clamp01(endT / 6)) * .6; const tall = camera.aspect < 1; wantPos.lerp(tall ? V(0, 3.6, 8.5) : V(-1.4, 3.3, 5.4), k); wantLook.lerp(tall ? V(0, 4.3, 1) : V(-1.7, 3.1, 1), k); }
     const a = calm ? 1 : 1 - Math.pow(.0015, dt);
     camPos.lerp(wantPos, a); camLook.lerp(wantLook, a);
     camera.position.copy(camPos); camera.lookAt(camLook);
@@ -227,40 +229,13 @@ if (renderer) {
     // sleeping: zzz rise from his head
     zzz.forEach((z, k) => {
       const ph = ((t * .35 + k / 3) % 1);
-      const show = wakeT < 0 && !calm;
-      z.visible = show;
+      z.visible = !calm && !!mesa;
       z.position.set(sleeperHead.x + .15 + ph * .5, sleeperHead.y + ph * 1.1, sleeperHead.z + Math.sin(ph * 6 + k) * .1);
       const s = (.12 + ph * .22); z.scale.set(s, s, s);
       z.material.opacity = Math.sin(ph * Math.PI) * .9;
     });
 
-    // reaching the bottom wakes him; leaving it puts him back to sleep
-    const max = document.documentElement.scrollHeight - innerHeight;
-    if (coyote) { if (y >= max - 4) wake(); else if (y < max - innerHeight * .6 && wakeT >= 0) sleep(); }
-
-    if (wakeT >= 0 && coyote) {
-      wakeT += dt;
-      // the sleeper melts away top-down, the puff blooms
-      clipPlane.constant = calm ? MESA_TOP + .03 : THREE.MathUtils.lerp(MESA_TOP + 1.4, MESA_TOP + .03, smooth(clamp01(wakeT / 1.1)));
-      cap.visible = clipPlane.constant < MESA_TOP + 1.3;
-      const pa = puffGeo.attributes.position;
-      for (let n = 0; n < puffN; n++) { const v = puffVel[n]; pa.setXYZ(n, pa.getX(n) + v.x * dt, pa.getY(n) + v.y * dt, pa.getZ(n) + v.z * dt); v.y -= dt * .8; v.multiplyScalar(1 - dt * 1.2); }
-      pa.needsUpdate = true;
-      puff.material.opacity = calm ? 0 : Math.max(0, .9 - wakeT * .45);
-
-      // he pops up, stretches, walks to the front edge and stops
-      const pop = clamp01((wakeT - .6) / .7);
-      coyote.visible = pop > 0 || calm;
-      const sc = calm ? 1 : easeOutBack(pop);
-      coyote.scale.set(sc, sc * (1 + Math.sin(clamp01((wakeT - 1.2) / .8) * Math.PI) * .08), sc);
-      const walkT = clamp01((wakeT - 2) / 3.2);
-      if (wakeT > 2 && !walk.isRunning() && walkT < 1 && !calm) walk.reset().play();
-      if (walkT >= 1 && walk.isRunning()) walk.fadeOut(.4);
-      coyote.rotation.y = THREE.MathUtils.lerp(-.69, -1.55, smooth(clamp01((wakeT - 5) / .9)));
-      coyote.position.set(-.3 + smooth(walkT) * .6, MESA_TOP - .02, smooth(walkT) * 1.15);
-      if (wakeT > 2.4 || calm) finale.classList.add('show');
-    }
-    if (mixer) mixer.update(dt);
+    flies.rotation.y = Math.sin(t * .1) * .3; flies.material.opacity = calm ? .6 : .55 + Math.sin(t * 2.3) * .35;
 
     renderer.render(scene, camera);
     requestAnimationFrame(tick);
