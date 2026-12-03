@@ -131,18 +131,19 @@ if (renderer) {
     return obj;
   };
 
-  const MESA_H = 4, MESA_TOP = MESA_H * 0.66; // the rock's flat top, in world units
-  let mesa, airship, sleeperHead = new THREE.Vector3(0, MESA_TOP + .55, 0);
+  const MESA_H = 2.7, MESA_TOP = MESA_H; // the rock's flat top is its highest point, in world units
+  let mesa, airship, props = [], sleeperHead = new THREE.Vector3(0, MESA_TOP + .55, 0);
 
-  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb')])
-    .then(([m, a]) => {
+  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote.glb')])
+    .then(([m, a, c]) => {
       mesa = fit(m.scene, MESA_H);
-      mesa.traverse(o => { if (o.isMesh) o.material.color.set('#e6cfc4'); });
-      const top = new THREE.Box3().setFromObject(mesa);
-      sleeperHead.set((top.min.x + top.max.x) / 2 + .2, MESA_TOP + .7, (top.min.z + top.max.z) / 2);
       scene.add(mesa);
+      const pup = fit(c.scene, 1.35);
+      const pupWrap = new THREE.Group(); pupWrap.add(pup); pupWrap.rotation.y = Math.PI - .25; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
+      sleeperHead.set(pupWrap.position.x - .3, MESA_TOP + .9, pupWrap.position.z + .4);
 
-      airship = fit(a.scene, 3.6); const shipWrap = new THREE.Group(); shipWrap.add(airship); airship = shipWrap;
+      props = ['PropL', 'PropR'].map(n => a.scene.getObjectByName(n)).filter(Boolean);
+      airship = fit(a.scene, 4.6); const shipWrap = new THREE.Group(); shipWrap.add(airship); airship.rotation.y = -Math.PI / 2; airship = shipWrap; // nose to the left, the way it leaves
       airship.position.set(-60, 9, -6); scene.add(airship);
       document.body.classList.add('loaded');
     })
@@ -215,6 +216,7 @@ if (renderer) {
       airship.position.set(THREE.MathUtils.lerp(22, 6.5, k) + s * 1.5 - q * 46, THREE.MathUtils.lerp(15, 7.6, k) + q * 16 + Math.sin(t * .9) * .45 + Math.sin(t * .37) * .2, THREE.MathUtils.lerp(-90, -4, k) - q * 80);
       airship.rotation.set(Math.sin(t * .7) * .06, THREE.MathUtils.lerp(-1.4, -.5, k) + s * .6 + q * 1.4, Math.sin(t * .9 + 1) * .07 + (1 - k) * .12 - q * .12);
       airship.visible = gp2 > 0 && gp2 < 1;
+      for (const p of props) p.rotation.x += dt * (calm ? 2 : 9 + q * 10); // propellers turn, faster as it leaves
     }
 
     // sleeping: zzz rise from his head
