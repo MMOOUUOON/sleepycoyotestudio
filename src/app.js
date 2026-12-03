@@ -3,6 +3,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { HorizontalBlurShader } from 'three/examples/jsm/shaders/HorizontalBlurShader.js';
+import { VerticalBlurShader } from 'three/examples/jsm/shaders/VerticalBlurShader.js';
 
 const $ = s => document.querySelector(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,6 +40,11 @@ if (renderer) {
   const fogColor = new THREE.Color('#141c2b');
   scene.fog = new THREE.FogExp2(fogColor, 0.012);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 900);
+  // dream focus: blur passes, used only while the airship is up
+  const composer = new EffectComposer(renderer);
+  const blurH = new ShaderPass(HorizontalBlurShader), blurV = new ShaderPass(VerticalBlurShader), blurH2 = new ShaderPass(HorizontalBlurShader), blurV2 = new ShaderPass(VerticalBlurShader);
+  [new RenderPass(scene, camera), blurH, blurV, blurH2, blurV2, new OutputPass()].forEach(p => composer.addPass(p));
+  const sharp = o => o.traverse(c => c.layers.enable(1)); // drawn sharp over the blur
 
   // sky dome: navy top, dusty rose horizon
   scene.add(new THREE.Mesh(new THREE.SphereGeometry(500, 32, 16), new THREE.ShaderMaterial({
@@ -69,6 +80,7 @@ if (renderer) {
   const moonLight = new THREE.DirectionalLight('#cdd8ff', 2.2); moonLight.position.copy(moonPos).normalize().multiplyScalar(30); scene.add(moonLight);
   const fill = new THREE.DirectionalLight('#ffd9c0', .9); fill.position.set(-4, 10, 30); scene.add(fill);
   const rim = new THREE.DirectionalLight('#ff9a6a', .7); rim.position.set(20, 6, 18); scene.add(rim);
+  scene.children.filter(o => o.isLight).forEach(sharp);
 
   // desert floor with soft dunes
   const ground = new THREE.PlaneGeometry(900, 900, 160, 160); ground.rotateX(-Math.PI / 2);
@@ -100,22 +112,7 @@ if (renderer) {
   const zx = zc.getContext('2d'); zx.fillStyle = '#f6e4bf'; zx.font = '700 96px Anton, Impact, sans-serif'; zx.textAlign = 'center'; zx.textBaseline = 'middle'; zx.fillText('z', 64, 70);
   const zTex = new THREE.CanvasTexture(zc);
 
-  // dream cloud: a few overlapping soft discs on a canvas, plus round dots that lead up to it
-  const dc = document.createElement('canvas'); dc.width = 512; dc.height = 352;
-  const dx = dc.getContext('2d');
-  [[256, 190, 150], [150, 200, 105], [362, 200, 105], [200, 130, 100], [320, 125, 105], [256, 240, 120]].forEach(([x, y, r]) => {
-    const gr = dx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(226,214,255,1)'); gr.addColorStop(.6, 'rgba(206,194,246,.75)'); gr.addColorStop(1, 'rgba(190,176,240,0)');
-    dx.fillStyle = gr; dx.fillRect(0, 0, 512, 352);
-  });
-  const dream = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(dc), transparent: true, depthWrite: false, opacity: 0 }));
-  dream.visible = false; scene.add(dream);
-  const dotC = document.createElement('canvas'); dotC.width = dotC.height = 64;
-  const dg = dotC.getContext('2d'), dgr = dg.createRadialGradient(32, 32, 0, 32, 32, 32);
-  dgr.addColorStop(0, 'rgba(232,222,255,1)'); dgr.addColorStop(.7, 'rgba(214,202,250,.8)'); dgr.addColorStop(1, 'rgba(214,202,250,0)');
-  dg.fillStyle = dgr; dg.fillRect(0, 0, 64, 64);
-  const dotTex = new THREE.CanvasTexture(dotC), dreamAt = new THREE.Vector3();
-  const dreamDots = [0, 1, 2].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, transparent: true, depthWrite: false, opacity: 0 })); scene.add(s); return s; });
-  const zzz = [0, 1, 2].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: zTex, transparent: true, depthWrite: false })); scene.add(s); return s; });
+  const zzz = [0, 1, 2].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: zTex, transparent: true, depthWrite: false })); s.layers.enable(1); scene.add(s); return s; });
 
   // ---------- far silhouettes (past the fog, so drawn without it) + soft round fireflies ----------
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -156,10 +153,10 @@ if (renderer) {
       mesa.traverse(o => { if (o.isMesh) o.material.color.set('#e6cfc4'); });
       const top = new THREE.Box3().setFromObject(mesa);
       sleeperHead.set((top.min.x + top.max.x) / 2 + .2, MESA_TOP + .7, (top.min.z + top.max.z) / 2);
-      scene.add(mesa);
+      scene.add(mesa); sharp(mesa);
 
       airship = fit(a.scene, 3.6); const shipWrap = new THREE.Group(); shipWrap.add(airship); airship = shipWrap;
-      airship.position.set(-60, 9, -6); scene.add(airship);
+      airship.position.set(-60, 9, -6); scene.add(airship); sharp(airship);
       document.body.classList.add('loaded');
     })
     .catch(err => { console.error(err); document.body.classList.add('loaded'); });
@@ -185,7 +182,7 @@ if (renderer) {
 
   const resize = () => {
     const w = innerWidth, h = innerHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h;
+    renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); camera.aspect = w / h;
     camera.fov = w < 700 ? 55 : 38; camera.updateProjectionMatrix(); measure();
   };
   addEventListener('resize', resize); resize();
@@ -221,22 +218,15 @@ if (renderer) {
     stars.rotation.y = t * .004;
     dust.rotation.y = t * .02;
 
-    // Gearheart = his dream: thought bubbles rise from his head, the cloud opens, the airship floats out of it
+    // Gearheart = his dream: the airship pops into the sky, everything but him and the ship goes soft
+    let focus = 0;
     if (airship) {
       const gp2 = progressOf($('#games')), on = gp2 > 0 && gp2 < 1;
       const fade = on ? clamp01(gp2 * 12) * clamp01((1 - gp2) * 8) : 0; // in at the start, out at the end
       const s = smooth(gp2);
-      dreamAt.set(6.5 + s * 2.5, 7.5, -4.3);
-      dreamDots.forEach((d, k) => {
-        const f = (k + 1) / (dreamDots.length + 1), grow = clamp01((gp2 - k * .025) * 25);
-        d.position.lerpVectors(sleeperHead, dreamAt, .2 + f * .7).y += Math.sin(t * 1.4 + k) * .06;
-        const sc = (.3 + k * .22) * grow; d.scale.set(sc, sc, 1);
-        d.material.opacity = .85 * fade * grow;
-      });
-      const open = calm ? 1 : clamp01((gp2 - .08) * 14), pop = 1 + 2.7 * Math.pow(open - 1, 3) + 1.7 * Math.pow(open - 1, 2);
-      dream.position.copy(dreamAt).y += Math.sin(t * .6) * .15; dream.scale.set(9 * pop, 6.2 * pop, 1);
-      dream.material.opacity = .62 * fade; dream.visible = on;
-      airship.position.set(dreamAt.x, 7.6 + Math.sin(t * .9) * .25, -4);
+      const open = calm ? 1 : clamp01((gp2 - .04) * 14), pop = 1 + 2.7 * Math.pow(open - 1, 3) + 1.7 * Math.pow(open - 1, 2);
+      focus = fade * open;
+      airship.position.set(6.5 + s * 2.5, 7.6 + Math.sin(t * .9) * .25, -4);
       airship.scale.setScalar(Math.max(.001, pop * .85));
       airship.rotation.set(Math.sin(t * .7) * .03, -.5 + s * 1.1, Math.sin(t * .9) * .04);
       airship.visible = on && open > 0;
@@ -253,7 +243,15 @@ if (renderer) {
 
     flies.rotation.y = Math.sin(t * .1) * .3; flies.material.opacity = calm ? .6 : .55 + Math.sin(t * 2.3) * .35;
 
-    renderer.render(scene, camera);
+    if (focus > .01) {
+      // whole scene, blurred, then him + the ship drawn sharp on top (they live on layer 1 too)
+      const px = focus * 2.2 / innerWidth;
+      blurH.uniforms.h.value = blurH2.uniforms.h.value = px; blurV.uniforms.v.value = blurV2.uniforms.v.value = px * innerWidth / innerHeight;
+      camera.layers.set(0); composer.render();
+      renderer.autoClear = false; renderer.clearDepth(); camera.layers.set(1);
+      renderer.render(scene, camera);
+      renderer.autoClear = true; camera.layers.set(0);
+    } else renderer.render(scene, camera);
     requestAnimationFrame(tick);
   };
   tick();
