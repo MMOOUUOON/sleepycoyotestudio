@@ -99,6 +99,22 @@ if (renderer) {
   const zc = document.createElement('canvas'); zc.width = zc.height = 128;
   const zx = zc.getContext('2d'); zx.fillStyle = '#f6e4bf'; zx.font = '700 96px Anton, Impact, sans-serif'; zx.textAlign = 'center'; zx.textBaseline = 'middle'; zx.fillText('z', 64, 70);
   const zTex = new THREE.CanvasTexture(zc);
+
+  // dream cloud: a few overlapping soft discs on a canvas, plus round dots that lead up to it
+  const dc = document.createElement('canvas'); dc.width = 512; dc.height = 352;
+  const dx = dc.getContext('2d');
+  [[256, 190, 150], [150, 200, 105], [362, 200, 105], [200, 130, 100], [320, 125, 105], [256, 240, 120]].forEach(([x, y, r]) => {
+    const gr = dx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(226,214,255,1)'); gr.addColorStop(.6, 'rgba(206,194,246,.75)'); gr.addColorStop(1, 'rgba(190,176,240,0)');
+    dx.fillStyle = gr; dx.fillRect(0, 0, 512, 352);
+  });
+  const dream = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(dc), transparent: true, depthWrite: false, opacity: 0 }));
+  dream.visible = false; scene.add(dream);
+  const dotC = document.createElement('canvas'); dotC.width = dotC.height = 64;
+  const dg = dotC.getContext('2d'), dgr = dg.createRadialGradient(32, 32, 0, 32, 32, 32);
+  dgr.addColorStop(0, 'rgba(232,222,255,1)'); dgr.addColorStop(.7, 'rgba(214,202,250,.8)'); dgr.addColorStop(1, 'rgba(214,202,250,0)');
+  dg.fillStyle = dgr; dg.fillRect(0, 0, 64, 64);
+  const dotTex = new THREE.CanvasTexture(dotC), dreamAt = new THREE.Vector3();
+  const dreamDots = [0, 1, 2].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, transparent: true, depthWrite: false, opacity: 0 })); scene.add(s); return s; });
   const zzz = [0, 1, 2].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: zTex, transparent: true, depthWrite: false })); scene.add(s); return s; });
 
   // ---------- far silhouettes (past the fog, so drawn without it) + soft round fireflies ----------
@@ -205,13 +221,25 @@ if (renderer) {
     stars.rotation.y = t * .004;
     dust.rotation.y = t * .02;
 
-    // airship crosses the sky while the Gearheart section is on screen
+    // Gearheart = his dream: thought bubbles rise from his head, the cloud opens, the airship floats out of it
     if (airship) {
-      const gp2 = progressOf($('#games'));
+      const gp2 = progressOf($('#games')), on = gp2 > 0 && gp2 < 1;
+      const fade = on ? clamp01(gp2 * 12) * clamp01((1 - gp2) * 8) : 0; // in at the start, out at the end
       const s = smooth(gp2);
-      airship.position.set(THREE.MathUtils.lerp(-30, 6.5, smooth(clamp01(gp2 * 4))) + s * 3, 7.6 + Math.sin(t * .9) * .25, -4);
+      dreamAt.set(6.5 + s * 2.5, 7.5, -4.3);
+      dreamDots.forEach((d, k) => {
+        const f = (k + 1) / (dreamDots.length + 1), grow = clamp01((gp2 - k * .025) * 25);
+        d.position.lerpVectors(sleeperHead, dreamAt, .2 + f * .7).y += Math.sin(t * 1.4 + k) * .06;
+        const sc = (.3 + k * .22) * grow; d.scale.set(sc, sc, 1);
+        d.material.opacity = .85 * fade * grow;
+      });
+      const open = calm ? 1 : clamp01((gp2 - .08) * 14), pop = 1 + 2.7 * Math.pow(open - 1, 3) + 1.7 * Math.pow(open - 1, 2);
+      dream.position.copy(dreamAt).y += Math.sin(t * .6) * .15; dream.scale.set(9 * pop, 6.2 * pop, 1);
+      dream.material.opacity = .62 * fade; dream.visible = on;
+      airship.position.set(dreamAt.x, 7.6 + Math.sin(t * .9) * .25, -4);
+      airship.scale.setScalar(Math.max(.001, pop * .85));
       airship.rotation.set(Math.sin(t * .7) * .03, -.5 + s * 1.1, Math.sin(t * .9) * .04);
-      airship.visible = gp2 > 0 && gp2 < 1;
+      airship.visible = on && open > 0;
     }
 
     // sleeping: zzz rise from his head
