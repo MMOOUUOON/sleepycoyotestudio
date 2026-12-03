@@ -209,10 +209,10 @@ if (renderer) {
     if (airship) {
       const gp2 = progressOf($('#games'));
       const s = smooth(gp2);
-      // drifts in out of the far haze (slowing as it comes), then just bobs in place
-      const k = calm ? 1 : 1 - Math.pow(1 - clamp01(gp2 / .4), 3);
-      airship.position.set(THREE.MathUtils.lerp(22, 6.5, k) + s * 1.5, THREE.MathUtils.lerp(15, 7.6, k) + Math.sin(t * .9) * .3, THREE.MathUtils.lerp(-90, -4, k));
-      airship.rotation.set(Math.sin(t * .7) * .04, THREE.MathUtils.lerp(-1.4, -.5, k) + s * .6, Math.sin(t * .9) * .05 + (1 - k) * .12);
+      // drifts in out of the far haze on the right, bobs a while, then sails off up into the haze on the right
+      const k = calm ? 1 : 1 - Math.pow(1 - clamp01(gp2 / .35), 3), q = calm ? 0 : Math.pow(clamp01((gp2 - .68) / .32), 2);
+      airship.position.set(THREE.MathUtils.lerp(22, 6.5, k) + s * 1.5 + q * 34, THREE.MathUtils.lerp(15, 7.6, k) + q * 10 + Math.sin(t * .9) * .3, THREE.MathUtils.lerp(-90, -4, k) - q * 80);
+      airship.rotation.set(Math.sin(t * .7) * .04, THREE.MathUtils.lerp(-1.4, -.5, k) + s * .6 - q * 1.6, Math.sin(t * .9) * .05 + (1 - k) * .12 - q * .12);
       airship.visible = gp2 > 0 && gp2 < 1;
     }
 
