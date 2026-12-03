@@ -54,7 +54,7 @@ if (renderer) {
   });
   const img = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   const screenCanvas = document.createElement('canvas'); screenCanvas.width = 1024; screenCanvas.height = 578;
-  const sx = screenCanvas.getContext('2d'), screenTex = new THREE.CanvasTexture(screenCanvas); screenTex.colorSpace = THREE.SRGBColorSpace; screenTex.repeat.x = -1; screenTex.offset.x = 1;
+  const sx = screenCanvas.getContext('2d'), screenTex = new THREE.CanvasTexture(screenCanvas); screenTex.colorSpace = THREE.SRGBColorSpace; screenTex.flipY = false;
   let shots = [], logo = null, screenMode = '';
   Promise.all([img('assets/sc-logo.webp'), ...['01_titan', '03_summon', '02_airship', '07_defense'].map(n => img(`assets/gearheart-v3-${n}.webp`))])
     .then(([l, ...s]) => { logo = l; shots = s.filter(Boolean); screenMode = ''; });
@@ -144,7 +144,7 @@ if (renderer) {
   // ---------- finale: he wakes up ----------
   const finale = $('#finale-inner');
   const ft = $('#finale-title span'); let n = 0;
-  ft.innerHTML = [...ft.textContent].map(ch => ch === ' ' ? ' ' : `<span class="c">${ch}</span>`).join('');
+  ft.innerHTML = ft.textContent.split(' ').map(w => `<span class="wd">${[...w].map(ch => `<span class="c">${ch}</span>`).join('')}</span>`).join(' ');
   ft.querySelectorAll('.c').forEach(c => c.style.transitionDelay = `.${n++ * 45 + 200}ms`);
   let wakeT = -1;
   const wake = () => { if (wakeT < 0 && cub) { wakeT = 0; acts.Sleep.fadeOut(.2); acts.Wake.reset().fadeIn(.2).play(); } };

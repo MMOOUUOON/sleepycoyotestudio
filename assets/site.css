@@ -99,3 +99,4 @@ h1 span{display:block;overflow:hidden;animation:unveil 1.4s var(--ease) both}h1 
 .show .finale-title .c,.finale-inner.show h2 .c{translate:0 0}
 .scrub .w{display:inline-block;transition:opacity .35s linear,transform .5s var(--ease);transform:translateY(.12em)}.scrub .w.on{transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none}.finale h2 .c{translate:none}}
+.finale h2 .wd{display:inline-block;white-space:nowrap}
