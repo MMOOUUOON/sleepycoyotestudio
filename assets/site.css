@@ -84,3 +84,4 @@ h1 span{display:block;overflow:hidden;animation:unveil 1.4s var(--ease) both}h1 
 }
 @media(max-width:520px){.shots{display:none}.tool-grid{grid-template-columns:1fr}.tool{aspect-ratio:4/3}.tool img{height:62%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+.footer .hits{height:20px;width:auto;opacity:.85}
