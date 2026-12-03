@@ -31,7 +31,7 @@ h1 span{display:block;overflow:hidden;animation:unveil 1.4s var(--ease) both}h1 
 
 /* manifesto: words light up as you scroll */
 .manifesto{height:240vh}
-.scrub{max-width:20ch;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(2.6rem,6.4vw,6.6rem);line-height:1.02}
+.scrub{max-width:17ch;font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-size:clamp(2.6rem,6.4vw,6.6rem);line-height:1.02}
 .scrub .w{opacity:.14;transition:opacity .25s linear}.scrub .w.on{opacity:1}
 
 /* games */
@@ -84,3 +84,18 @@ h1 span{display:block;overflow:hidden;animation:unveil 1.4s var(--ease) both}h1 
 }
 @media(max-width:520px){.shots{grid-template-columns:repeat(4,1fr)}.tool-grid{grid-template-columns:1fr}.tool{aspect-ratio:4/3}.tool img{height:62%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+
+/* editorial touches: section indexes, reveal on enter, scroll marquee, letter drop */
+.idx{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:1.4rem}
+.reveal{opacity:0;translate:0 48px;transition:opacity 1s var(--ease),translate 1.1s var(--ease),transform .6s var(--ease),border-color .3s}
+.reveal.in{opacity:1;translate:0 0}
+.tool.reveal:nth-child(2){transition-delay:.08s}.tool.reveal:nth-child(3){transition-delay:.16s}.tool.reveal:nth-child(4){transition-delay:.24s}
+.marquee{overflow:hidden;padding:clamp(1.5rem,4vw,3rem) 0;border-block:1px solid var(--line);background:rgba(13,19,29,.55);backdrop-filter:blur(8px)}
+.track{display:flex;gap:clamp(2rem,4vw,4rem);width:max-content;white-space:nowrap;font-family:Anton,Impact,sans-serif;font-size:clamp(3rem,9vw,8.5rem);line-height:1;text-transform:uppercase;will-change:transform}
+.track span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px rgba(241,237,230,.75)}
+.track span:after{content:"\2726";margin-left:clamp(2rem,4vw,4rem);color:var(--accent);-webkit-text-stroke:0;font-size:.4em;vertical-align:middle}
+.finale h2>span{display:block;overflow:hidden;padding-bottom:.04em}
+.finale h2 .c{display:inline-block;translate:0 110%;transition:translate .9s var(--ease)}
+.show .finale-title .c,.finale-inner.show h2 .c{translate:0 0}
+.scrub .w{display:inline-block;transition:opacity .35s linear,transform .5s var(--ease);transform:translateY(.12em)}.scrub .w.on{transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none}.finale h2 .c{translate:none}}
