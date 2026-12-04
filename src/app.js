@@ -134,16 +134,21 @@ if (renderer) {
 
   const MESA_H = 2.7, MESA_TOP = MESA_H; // the rock's flat top is its highest point, in world units
   let mesa, airship, props = [], sleeperHead = new THREE.Vector3(0, MESA_TOP + .55, 0);
+  const pupWrap = new THREE.Group(), EYE = { x: -.25, gap: .17, y: .48, z: .6, yaw: .3, w: 1.2, h: 1.15 }; let eyes = [], wakeT = -1;
 
   Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote.glb'), load('assets/models/plants.glb')])
     .then(([m, a, c, pl]) => {
       mesa = fit(m.scene, MESA_H);
       scene.add(mesa);
       // BagaPie stylized grass / plants / cacti (owner's Blender library), coloured here, dropped onto the rock or the ground
-      const tint = { Stylized_Plant_004: '#7fa64a', 'Stylized_Plant_004.001': '#f2c45a', Stylized_Cactus_003: '#5f8f45' };
+      // a few more mesas like his, smaller and bigger, out on the plain behind (clones: no extra download)
+      for (const [x, z, s, r] of [[-15, -12, .8, 1], [-26, -30, 1.5, 2.5], [14, -16, 1.1, 4], [27, -34, 1.8, .5], [-6, -36, 1.2, 3.3], [8, -48, 2.2, 5.2], [-40, -52, 2.4, 1.8]]) {
+        const c2 = mesa.clone(); c2.scale.multiplyScalar(s); c2.position.set(x, -.1, z); c2.rotation.y = r; scene.add(c2);
+      }
+      const tint = { Stylized_Plant_004: '#7fa64a', 'Stylized_Plant_004.001': '#f2c45a', Stylized_Cactus_003: '#5f8f45', Stylized_small_Rock_001: '#9a5a45' };
       pl.scene.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.set(tint[o.material.name] || '#7fa64a'); o.material.flatShading = true; } });
       const kinds = n => pl.scene.children.filter(o => o.name.startsWith(n));
-      const blades = kinds('Stylized_Grass'), flowers = kinds('Stylized_Plant'), cacti = kinds('Stylized_Cactus');
+      const blades = kinds('Stylized_Grass'), flowers = kinds('Stylized_Plant'), cacti = kinds('Stylized_Cactus'), rocks = kinds('Stylized_Rock'), pebble = kinds('Stylized_small_Rock')[0];
       const tuft = i => i % 5 === 4 ? flowers[i % flowers.length] : blades[i % blades.length]; // mostly blades, one flower in five
       mesa.updateMatrixWorld(true);
       const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
@@ -158,8 +163,20 @@ if (renderer) {
       for (let k = 0; k < 14; k++) { const a = -Math.PI + k / 14 * 6.3 + rnd(-.15, .15), r = rnd(2.7, 3.6); clump(Math.cos(a) * r, Math.sin(a) * r, 7, .45, 1.6); } // the rock's foot
       for (const [x, z] of [[-7, -3], [-11, 1], [7, -5], [10, -1], [-4, -8], [4, -10]]) clump(x, z, 9, .9, 1.5); // a few patches further out
       for (const [x, z, s] of [[-5.2, -1.5, .8], [-6.4, -.4, .55], [4.6, -3, .7], [8.5, -6, .9]]) drop(cacti[(x * 7 & 3) % cacti.length], x, z, s); // cacti to the sides, out of the text
+      for (let k = 0; k < 9; k++) { const a = rnd(0, 6.3), r = rnd(2.9, 4); drop(k % 3 ? pebble : rocks[k % rocks.length], Math.cos(a) * r, Math.sin(a) * r, rnd(.25, .45)); } // stones at the rock's foot
+      for (let k = 0; k < 16; k++) { const a = rnd(-Math.PI, .3), r = rnd(5, 16); drop(k % 2 ? pebble : rocks[k % rocks.length], Math.cos(a) * r, Math.sin(a) * r, rnd(.3, .9)); } // and out on the plain
       const pup = fit(c.scene, 1.35);
-      const pupWrap = new THREE.Group(); pupWrap.add(pup); pupWrap.rotation.y = Math.PI + 1.05; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
+      pupWrap.add(pup); pupWrap.rotation.y = Math.PI + 1.05; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
+      // eyes for waking up: toy-like white + pupil + glint, in a holder that scales open / shut (the model's own eyes are painted closed)
+      const face = new THREE.Group(); face.rotation.y = -pupWrap.rotation.y - .09; pupWrap.add(face); // face frame: x = screen right, z = toward the camera
+      const eyeGeo =new THREE.SphereGeometry(1, 20, 14), white = new THREE.MeshBasicMaterial({ color: '#fff8ec' }), dark = new THREE.MeshBasicMaterial({ color: '#2a1a14' });
+      eyes = [-1, 1].map(sx => {
+        const e = new THREE.Group(), lid = new THREE.Group(); e.add(lid);
+        const w = new THREE.Mesh(eyeGeo, white); w.scale.set(.075, .07, .03);
+        const p = new THREE.Mesh(eyeGeo, dark); p.scale.set(.045, .05, .02); p.position.z = .015;
+        const gl = new THREE.Mesh(eyeGeo, white); gl.scale.setScalar(.012); gl.position.set(.015, .018, .03);
+        lid.add(w, p, gl); e.position.set(EYE.x + EYE.gap * sx, EYE.y, EYE.z); e.rotation.y = sx * EYE.yaw; e.visible = false; face.add(e); return { e, lid };
+      });
       sleeperHead.set(pupWrap.position.x - .3, MESA_TOP + .9, pupWrap.position.z + .4);
 
       props = ['PropL', 'PropR'].map(n => a.scene.getObjectByName(n)).filter(Boolean);
@@ -192,11 +209,26 @@ if (renderer) {
     const w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = w < 700 ? 55 : 38; camera.updateProjectionMatrix(); measure();
+    // the moon sits just under the headline's right end in the first view (never behind the words): aim it through that screen point
+    const lines = [...document.querySelectorAll('#hero-title span')].map(s => { const rg = document.createRange(); rg.selectNodeContents(s); return rg.getBoundingClientRect(); }); // each line's inked box
+    const tl = camera.aspect < 1, c = camera.clone();
+    c.position.copy(tl ? keys[0].tpos : keys[0].pos); c.lookAt(tl ? keys[0].tlook : keys[0].look); c.updateMatrixWorld();
+    const D = 135, rPx = 7 / D / Math.tan(THREE.MathUtils.degToRad(c.fov / 2)) * h / 2;
+    const r = lines.find(l => l.right + rPx * 2.6 < w), last = lines[lines.length - 1]; // the highest line with room on its right; none: under the last line
+    const sx = r ? r.right + rPx * 1.4 : last.left + last.width * .75, sy = scrollY + (r ? (r.top + r.bottom) / 2 : last.bottom + rPx * 1.25);
+    const dir = new THREE.Vector3(sx / w * 2 - 1, 1 - sy / h * 2, .5).unproject(c).sub(c.position).normalize();
+    moon.position.copy(c.position).addScaledVector(dir, D); glow.position.copy(moon.position);
   };
   addEventListener('resize', resize); resize();
-  addEventListener('load', measure);
+  addEventListener('load', resize); // fonts in: the headline's box is final
 
   const finale = $('#finale-inner'); let endT = 0;
+
+  // at the end, a tap on the sleeper wakes him for a moment (eyes open, a blink, drowsy, back to sleep)
+  const tapRay = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const onPup = e => { if (endT <= 0 || !eyes.length) return false; ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); tapRay.setFromCamera(ndc, camera); return tapRay.intersectObject(pupWrap, true).length > 0; };
+  addEventListener('pointerdown', e => { if (wakeT < 0 && onPup(e)) wakeT = 0; });
+  addEventListener('pointermove', e => { document.documentElement.style.cursor = onPup(e) ? 'pointer' : ''; });
 
   // ---------- loop ----------
   const clock = new THREE.Clock();
@@ -242,11 +274,20 @@ if (renderer) {
     // sleeping: zzz rise from his head
     zzz.forEach((z, k) => {
       const ph = ((t * .35 + k / 3) % 1);
-      z.visible = !calm && !!mesa;
+      z.visible = !calm && !!mesa && wakeT < 0;
       z.position.set(sleeperHead.x + .15 + ph * .5, sleeperHead.y + ph * 1.1, sleeperHead.z + Math.sin(ph * 6 + k) * .1);
       const s = (.12 + ph * .22); z.scale.set(s, s, s);
       z.material.opacity = Math.sin(ph * Math.PI) * .9;
     });
+
+    if (wakeT >= 0) {
+      const T = wakeT += dt, droop = .5 + .14 * Math.sin((T - 1.2) * 2.4) - (T - 1.2) * .06; // half-shut, nodding, sinking
+      const open = T < .25 ? T / .25 : T < 1.2 ? (T > .8 && T < .92 ? 0 : 1) : T < 4.2 ? droop : Math.max(0, droop * (1 - (T - 4.2) / .5));
+      for (const { e, lid } of eyes) { e.visible = open > .02; lid.scale.set(EYE.w, Math.max(open, .001) * EYE.h, 1); }
+      pupWrap.position.y = MESA_TOP - .05 + (T < .4 ? Math.sin(T / .4 * Math.PI) * .08 : 0);
+      pupWrap.rotation.z = T > 1.2 && T < 4.7 ? Math.sin((T - 1.2) * 1.6) * .04 * Math.sin((T - 1.2) / 3.5 * Math.PI) : 0;
+      if (T > 4.8) { wakeT = -1; pupWrap.position.y = MESA_TOP - .05; }
+    }
 
     flies.rotation.y = Math.sin(t * .1) * .3; flies.material.opacity = calm ? .6 : .55 + Math.sin(t * 2.3) * .35;
 
