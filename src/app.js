@@ -134,7 +134,7 @@ if (renderer) {
 
   const MESA_H = 2.7, MESA_TOP = MESA_H; // the rock's flat top is its highest point, in world units
   let mesa, airship, props = [], sleeperHead = new THREE.Vector3(0, MESA_TOP + .55, 0);
-  const pupWrap = new THREE.Group(), EYE = { x: -.25, gap: .17, y: .48, z: .6, yaw: .3, w: 1.2, h: 1.15 }; let eyes = [], wakeT = -1;
+  const pupWrap = new THREE.Group();
 
   Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote.glb'), load('assets/models/plants.glb')])
     .then(([m, a, c, pl]) => {
@@ -162,16 +162,6 @@ if (renderer) {
       drop(pebble, .45, .75, .12); drop(rocks[2], -1.05, .35, .1);
       const pup = fit(c.scene, 1.35);
       pupWrap.add(pup); pupWrap.rotation.y = Math.PI + 1.05; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
-      // eyes for waking up: toy-like white + pupil + glint, in a holder that scales open / shut (the model's own eyes are painted closed)
-      const face = new THREE.Group(); face.rotation.y = -pupWrap.rotation.y - .09; pupWrap.add(face); // face frame: x = screen right, z = toward the camera
-      const eyeGeo =new THREE.SphereGeometry(1, 20, 14), white = new THREE.MeshBasicMaterial({ color: '#fff8ec' }), dark = new THREE.MeshBasicMaterial({ color: '#2a1a14' });
-      eyes = [-1, 1].map(sx => {
-        const e = new THREE.Group(), lid = new THREE.Group(); e.add(lid);
-        const w = new THREE.Mesh(eyeGeo, white); w.scale.set(.075, .07, .03);
-        const p = new THREE.Mesh(eyeGeo, dark); p.scale.set(.045, .05, .02); p.position.z = .015;
-        const gl = new THREE.Mesh(eyeGeo, white); gl.scale.setScalar(.012); gl.position.set(.015, .018, .03);
-        lid.add(w, p, gl); e.position.set(EYE.x + EYE.gap * sx, EYE.y, EYE.z); e.rotation.y = sx * EYE.yaw; e.visible = false; face.add(e); return { e, lid };
-      });
       sleeperHead.set(pupWrap.position.x - .3, MESA_TOP + .9, pupWrap.position.z + .4);
 
       props = ['PropL', 'PropR'].map(n => a.scene.getObjectByName(n)).filter(Boolean);
@@ -219,11 +209,6 @@ if (renderer) {
 
   const finale = $('#finale-inner'); let endT = 0;
 
-  // at the end, a tap on the sleeper wakes him for a moment (eyes open, a blink, drowsy, back to sleep)
-  const tapRay = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  const onPup = e => { if (endT <= 0 || !eyes.length) return false; ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); tapRay.setFromCamera(ndc, camera); return tapRay.intersectObject(pupWrap, true).length > 0; };
-  addEventListener('pointerdown', e => { if (wakeT < 0 && onPup(e)) wakeT = 0; });
-  addEventListener('pointermove', e => { document.documentElement.style.cursor = onPup(e) ? 'pointer' : ''; });
 
   // ---------- loop ----------
   const clock = new THREE.Clock();
@@ -269,20 +254,12 @@ if (renderer) {
     // sleeping: zzz rise from his head
     zzz.forEach((z, k) => {
       const ph = ((t * .35 + k / 3) % 1);
-      z.visible = !calm && !!mesa && wakeT < 0;
+      z.visible = !calm && !!mesa;
       z.position.set(sleeperHead.x + .15 + ph * .5, sleeperHead.y + ph * 1.1, sleeperHead.z + Math.sin(ph * 6 + k) * .1);
       const s = (.12 + ph * .22); z.scale.set(s, s, s);
       z.material.opacity = Math.sin(ph * Math.PI) * .9;
     });
 
-    if (wakeT >= 0) {
-      const T = wakeT += dt, droop = .5 + .14 * Math.sin((T - 1.2) * 2.4) - (T - 1.2) * .06; // half-shut, nodding, sinking
-      const open = T < .25 ? T / .25 : T < 1.2 ? (T > .8 && T < .92 ? 0 : 1) : T < 4.2 ? droop : Math.max(0, droop * (1 - (T - 4.2) / .5));
-      for (const { e, lid } of eyes) { e.visible = open > .02; lid.scale.set(EYE.w, Math.max(open, .001) * EYE.h, 1); }
-      pupWrap.position.y = MESA_TOP - .05 + (T < .4 ? Math.sin(T / .4 * Math.PI) * .08 : 0);
-      pupWrap.rotation.z = T > 1.2 && T < 4.7 ? Math.sin((T - 1.2) * 1.6) * .04 * Math.sin((T - 1.2) / 3.5 * Math.PI) : 0;
-      if (T > 4.8) { wakeT = -1; pupWrap.position.y = MESA_TOP - .05; }
-    }
 
     flies.rotation.y = Math.sin(t * .1) * .3; flies.material.opacity = calm ? .6 : .55 + Math.sin(t * 2.3) * .35;
 
