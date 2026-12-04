@@ -157,14 +157,9 @@ if (renderer) {
         const hit = ray.intersectObjects([mesa, groundMesh], true)[0]; if (!hit) return;
         const p = src.clone(); p.position.copy(hit.point); p.rotation.set(0, rnd(0, 6.3), 0); p.scale.setScalar(s); scene.add(p);
       };
-      // clumps, not a sprinkle: a few on the rock's rim behind the pup, more hugging the rock's foot; the near ground (toward the camera, +z) stays bare
-      const clump = (cx, cz, n, spread, s) => { for (let i = 0; i < n; i++) drop(tuft(i), cx + rnd(-spread, spread), cz + rnd(-spread, spread), s * rnd(.8, 1.15)); };
-      for (const a of [2.2, 3.3, 4.4, 5.5, .2]) clump(Math.cos(a) * 1.5, Math.sin(a) * 1.5 - .2, 5, .25, 1.1); // rim
-      for (let k = 0; k < 14; k++) { const a = -Math.PI + k / 14 * 6.3 + rnd(-.15, .15), r = rnd(2.7, 3.6); clump(Math.cos(a) * r, Math.sin(a) * r, 7, .45, 1.6); } // the rock's foot
-      for (const [x, z] of [[-7, -3], [-11, 1], [7, -5], [10, -1], [-4, -8], [4, -10]]) clump(x, z, 9, .9, 1.5); // a few patches further out
-      for (const [x, z, s] of [[-5.2, -1.5, .8], [-6.4, -.4, .55], [4.6, -3, .7], [8.5, -6, .9]]) drop(cacti[(x * 7 & 3) % cacti.length], x, z, s); // cacti to the sides, out of the text
-      for (let k = 0; k < 9; k++) { const a = rnd(0, 6.3), r = rnd(2.9, 4); drop(k % 3 ? pebble : rocks[k % rocks.length], Math.cos(a) * r, Math.sin(a) * r, rnd(.25, .45)); } // stones at the rock's foot
-      for (let k = 0; k < 16; k++) { const a = rnd(-Math.PI, .3), r = rnd(5, 16); drop(k % 2 ? pebble : rocks[k % rocks.length], Math.cos(a) * r, Math.sin(a) * r, rnd(.3, .9)); } // and out on the plain
+      // only round the pup, on the rock top: four small tufts and two pebbles, set by hand (owner 12-04: the spread-out grass / stones looked messy)
+      for (const [x, z, i, s] of [[-.9, -.3, 0, 1], [-.8, -.15, 4, .8], [.85, -.4, 1, 1], [.98, -.25, 2, .85], [-.55, .6, 1, .75], [.75, .55, 0, .8]]) drop(tuft(i), x, z, s);
+      drop(pebble, .45, .75, .12); drop(rocks[2], -1.05, .35, .1);
       const pup = fit(c.scene, 1.35);
       pupWrap.add(pup); pupWrap.rotation.y = Math.PI + 1.05; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
       // eyes for waking up: toy-like white + pupil + glint, in a holder that scales open / shut (the model's own eyes are painted closed)
