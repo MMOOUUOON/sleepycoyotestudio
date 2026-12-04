@@ -78,7 +78,8 @@ if (renderer) {
     gp.setY(i, (Math.sin(x * .045) * Math.cos(z * .038) * 1.6 + Math.sin(x * .013 + z * .02) * 3) * clamp01((d - 12) / 40));
   }
   ground.computeVertexNormals();
-  scene.add(new THREE.Mesh(ground, new THREE.MeshStandardMaterial({ color: '#5b3427', roughness: 1, flatShading: true })));
+  const groundMesh = new THREE.Mesh(ground, new THREE.MeshStandardMaterial({ color: '#5b3427', roughness: 1, flatShading: true }));
+  scene.add(groundMesh);
 
   // far buttes
   const butteMat = new THREE.MeshStandardMaterial({ color: '#a4583c', roughness: 1, flatShading: true });
@@ -134,12 +135,31 @@ if (renderer) {
   const MESA_H = 2.7, MESA_TOP = MESA_H; // the rock's flat top is its highest point, in world units
   let mesa, airship, props = [], sleeperHead = new THREE.Vector3(0, MESA_TOP + .55, 0);
 
-  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote.glb')])
-    .then(([m, a, c]) => {
+  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote.glb'), load('assets/models/plants.glb')])
+    .then(([m, a, c, pl]) => {
       mesa = fit(m.scene, MESA_H);
       scene.add(mesa);
+      // BagaPie stylized grass / plants / cacti (owner's Blender library), coloured here, dropped onto the rock or the ground
+      const tint = { Stylized_Plant_004: '#7fa64a', 'Stylized_Plant_004.001': '#f2c45a', Stylized_Cactus_003: '#5f8f45' };
+      pl.scene.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.set(tint[o.material.name] || '#7fa64a'); o.material.flatShading = true; } });
+      const kinds = n => pl.scene.children.filter(o => o.name.startsWith(n));
+      const blades = kinds('Stylized_Grass'), flowers = kinds('Stylized_Plant'), cacti = kinds('Stylized_Cactus');
+      const tuft = i => i % 5 === 4 ? flowers[i % flowers.length] : blades[i % blades.length]; // mostly blades, one flower in five
+      mesa.updateMatrixWorld(true);
+      const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
+      const drop = (src, x, z, s) => {
+        ray.set(new THREE.Vector3(x, 20, z), down);
+        const hit = ray.intersectObjects([mesa, groundMesh], true)[0]; if (!hit) return;
+        const p = src.clone(); p.position.copy(hit.point); p.rotation.set(0, rnd(0, 6.3), 0); p.scale.setScalar(s); scene.add(p);
+      };
+      // clumps, not a sprinkle: a few on the rock's rim behind the pup, more hugging the rock's foot; the near ground (toward the camera, +z) stays bare
+      const clump = (cx, cz, n, spread, s) => { for (let i = 0; i < n; i++) drop(tuft(i), cx + rnd(-spread, spread), cz + rnd(-spread, spread), s * rnd(.8, 1.15)); };
+      for (const a of [2.2, 3.3, 4.4, 5.5, .2]) clump(Math.cos(a) * 1.5, Math.sin(a) * 1.5 - .2, 5, .25, 1.1); // rim
+      for (let k = 0; k < 14; k++) { const a = -Math.PI + k / 14 * 6.3 + rnd(-.15, .15), r = rnd(2.7, 3.6); clump(Math.cos(a) * r, Math.sin(a) * r, 7, .45, 1.6); } // the rock's foot
+      for (const [x, z] of [[-7, -3], [-11, 1], [7, -5], [10, -1], [-4, -8], [4, -10]]) clump(x, z, 9, .9, 1.5); // a few patches further out
+      for (const [x, z, s] of [[-5.2, -1.5, .8], [-6.4, -.4, .55], [4.6, -3, .7], [8.5, -6, .9]]) drop(cacti[(x * 7 & 3) % cacti.length], x, z, s); // cacti to the sides, out of the text
       const pup = fit(c.scene, 1.35);
-      const pupWrap = new THREE.Group(); pupWrap.add(pup); pupWrap.rotation.y = Math.PI - .25; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
+      const pupWrap = new THREE.Group(); pupWrap.add(pup); pupWrap.rotation.y = Math.PI + 1.05; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
       sleeperHead.set(pupWrap.position.x - .3, MESA_TOP + .9, pupWrap.position.z + .4);
 
       props = ['PropL', 'PropR'].map(n => a.scene.getObjectByName(n)).filter(Boolean);
