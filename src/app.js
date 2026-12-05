@@ -151,6 +151,9 @@ if (renderer) {
       const rose = new THREE.Group(); rose.add(fit(fl.scene, .85)); // wrapped: drop() sets the clone's scale, the fit lives inside
       drop(rose, .95, .3, 1, .3); // grass round the pup and the rose (owner 12-06: "주변에 풀 좀 심어줘"), BagaPie blades only
       for (const [x, z, s] of [[1.05, .45, 1.2], [.8, .15, .9], [1.15, -.1, 1], [-.95, .3, 1.1], [-1.1, -.15, .9], [-.7, .65, .8], [-.4, -.75, 1], [.45, -.7, .9], [.25, .8, .7]]) drop(blades[Math.abs(Math.round(x * 7 + z * 3)) % blades.length], x, z, s * 1.6, rnd(0, 6.3));
+      // stones (owner 12-06: "돌맹이도 넣고 꾸며줘 스케일 잘 맞게"): BagaPie rocks, each fitted to 1 unit tall so the drop scale is its height in metres-ish (the pup is 1.35)
+      const stone = pl.scene.children.filter(o => /Stylized_(small_)?Rock/.test(o.name)).map(o => { o.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.set('#8a5444'); m.material.flatShading = true; } }); o.position.set(0, 0, 0); const g = new THREE.Group(); g.add(fit(o, 1)); return g; });
+      for (const [x, z, h, k] of [[1.2, .15, .28, 0], [.75, .6, .09, 4], [.6, .5, .06, 4], [-1.15, .45, .2, 1], [-.85, .7, .07, 4], [-1.05, -.45, .32, 2], [.2, -.85, .14, 3], [.55, -.8, .07, 4]]) drop(stone[k % stone.length], x, z, h, rnd(0, 6.3));
       const pup = fit(c.scene, 1.35);
       pupWrap.add(pup); pupWrap.rotation.y = Math.PI + 1.05; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
       sleeperHead.set(pupWrap.position.x - .3, MESA_TOP + .9, pupWrap.position.z + .4);
