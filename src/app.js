@@ -151,11 +151,11 @@ if (renderer) {
         const p = src.clone(); p.position.copy(hit.point); p.rotation.set(0, rnd(0, 6.3), 0); p.scale.setScalar(s); scene.add(p); return p;
       };
       // only round the pup, on the rock top: four small tufts and two pebbles, set by hand (owner 12-04: the spread-out grass / stones looked messy)
-      for (const [x, z, i, s] of [[-.9, -.3, 0, 1], [.85, -.4, 1, 1], [.98, -.25, 2, .85], [-.55, .6, 1, .75], [.75, .55, 0, .8]]) drop(tuft(i), x, z, s * 1.4);
+      for (const [x, z, i, s] of [[-.9, -.3, 0, 1], [.85, -.4, 1, 1], [.98, -.25, 2, .85], [-.55, .6, 1, .75], [.75, .55, 0, .8]]) drop(tuft(i), x, z, s * 2);
       // Tripo wildflower clumps (poppy / lupine, owner 12-05: proper flowers) in place of the BagaPie flower
       // their poppy side turned to the finale camera, lit a little from the texture itself so the colours hold at night
       fl.scene.traverse(o => { if (o.isMesh) { o.material.emissive.set('#ffffff'); o.material.emissiveMap = o.material.map; o.material.emissiveIntensity = .3; } });
-      const bloom = fit(fl.scene, 1.1); bloom.position.set(0, 0, 0);
+      const bloom = new THREE.Group(); bloom.add(fit(fl.scene, .9)); // wrapped: drop() sets the clone's scale, the fit lives inside
       for (const [x, z, s, r] of [[-1.05, .35, 1, -.5], [1.1, .4, 1, .3], [-.4, -.8, .75, -.1]]) drop(bloom, x, z, s).rotation.y = r;
       drop(pebble, .45, .75, .12); drop(rocks[2], -1.05, .35, .1);
       const pup = fit(c.scene, 1.35);
