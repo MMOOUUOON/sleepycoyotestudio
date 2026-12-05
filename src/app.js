@@ -81,14 +81,6 @@ if (renderer) {
   const groundMesh = new THREE.Mesh(ground, new THREE.MeshStandardMaterial({ color: '#5b3427', roughness: 1, flatShading: true }));
   scene.add(groundMesh);
 
-  // far buttes
-  const butteMat = new THREE.MeshStandardMaterial({ color: '#a4583c', roughness: 1, flatShading: true });
-  for (let i = 0; i < 16; i++) {
-    const a = (i / 16) * Math.PI * 2 + Math.random() * .3, r = 120 + Math.random() * 140, h = 6 + Math.random() * 14, w = 14 + Math.random() * 22;
-    const b = new THREE.Mesh(new THREE.CylinderGeometry(w * .8, w, h, 7), butteMat);
-    b.position.set(Math.cos(a) * r, h / 2 - 1, Math.sin(a) * r - 20); b.rotation.y = Math.random() * 3; scene.add(b);
-  }
-
   // dust motes
   const dustGeo = new THREE.BufferGeometry(), dp = [];
   for (let i = 0; i < 400; i++) dp.push((Math.random() - .5) * 60, Math.random() * 14, (Math.random() - .5) * 60);
@@ -136,14 +128,15 @@ if (renderer) {
   let mesa, airship, props = [], sleeperHead = new THREE.Vector3(0, MESA_TOP + .55, 0);
   const pupWrap = new THREE.Group();
 
-  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote.glb'), load('assets/models/plants.glb')])
-    .then(([m, a, c, pl]) => {
+  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote.glb'), load('assets/models/plants.glb'), load('assets/models/flowers.glb')])
+    .then(([m, a, c, pl, fl]) => {
       mesa = fit(m.scene, MESA_H);
       scene.add(mesa);
       // BagaPie stylized grass / plants / cacti (owner's Blender library), coloured here, dropped onto the rock or the ground
-      // a few more mesas like his, smaller and bigger, out on the plain behind (clones: no extra download)
-      for (const [x, z, s, r] of [[-15, -12, .8, 1], [-26, -30, 1.5, 2.5], [14, -16, 1.1, 4], [27, -34, 1.8, .5], [-6, -36, 1.2, 3.3], [8, -48, 2.2, 5.2], [-40, -52, 2.4, 1.8]]) {
-        const c2 = mesa.clone(); c2.scale.multiplyScalar(s); c2.position.set(x, -.1, z); c2.rotation.y = r; scene.add(c2);
+      // far buttes = big clones of his mesa out in the fog, so they read as a soft backdrop (owner 12-05: the near red clones sat behind the text)
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2 + rnd(-.12, .12), r = rnd(75, 140), c2 = mesa.clone();
+        c2.scale.multiplyScalar(rnd(3, 7)); c2.position.set(Math.cos(a) * r, -.5, Math.sin(a) * r - 20); c2.rotation.y = rnd(0, 6.3); scene.add(c2);
       }
       const tint = { Stylized_Plant_004: '#7fa64a', 'Stylized_Plant_004.001': '#f2c45a', Stylized_Cactus_003: '#5f8f45', Stylized_small_Rock_001: '#9a5a45' };
       pl.scene.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.set(tint[o.material.name] || '#7fa64a'); o.material.flatShading = true; } });
@@ -158,7 +151,10 @@ if (renderer) {
         const p = src.clone(); p.position.copy(hit.point); p.rotation.set(0, rnd(0, 6.3), 0); p.scale.setScalar(s); scene.add(p);
       };
       // only round the pup, on the rock top: four small tufts and two pebbles, set by hand (owner 12-04: the spread-out grass / stones looked messy)
-      for (const [x, z, i, s] of [[-.9, -.3, 0, 1], [-.8, -.15, 4, .8], [.85, -.4, 1, 1], [.98, -.25, 2, .85], [-.55, .6, 1, .75], [.75, .55, 0, .8]]) drop(tuft(i), x, z, s);
+      for (const [x, z, i, s] of [[-.9, -.3, 0, 1], [.85, -.4, 1, 1], [.98, -.25, 2, .85], [-.55, .6, 1, .75], [.75, .55, 0, .8]]) drop(tuft(i), x, z, s);
+      // Tripo wildflower clumps (poppy / lupine, owner 12-05: proper flowers) in place of the BagaPie flower
+      const bloom = fit(fl.scene, .7); bloom.position.set(0, 0, 0);
+      for (const [x, z, s] of [[-1.05, .35, 1], [1.1, .4, .85], [-.4, -.8, .7]]) drop(bloom, x, z, s);
       drop(pebble, .45, .75, .12); drop(rocks[2], -1.05, .35, .1);
       const pup = fit(c.scene, 1.35);
       pupWrap.add(pup); pupWrap.rotation.y = Math.PI + 1.05; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
