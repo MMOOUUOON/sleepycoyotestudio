@@ -137,9 +137,9 @@ if (renderer) {
         const a = (i / 18) * Math.PI * 2 + rnd(-.12, .12), r = rnd(75, 140), c2 = mesa.clone();
         c2.scale.multiplyScalar(rnd(3, 7)); c2.position.set(Math.cos(a) * r, -.5, Math.sin(a) * r - 20); c2.rotation.y = rnd(0, 6.3); scene.add(c2);
       }
-      // Little-Prince staging (owner 12-06: "한두개만.. 어린왕자의 여우와 장미꽃처럼"): one Tripo rose by the pup and one grass tuft at its foot, nothing else
-      const tuft = pl.scene.children.find(o => o.name.startsWith('Stylized_Grass'));
-      tuft.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.set('#7fa64a'); o.material.flatShading = true; } });
+      // Little-Prince staging (owner 12-06: "한두개만.. 어린왕자의 여우와 장미꽃처럼"): one rose by the pup
+      const blades = pl.scene.children.filter(o => o.name.startsWith('Stylized_Grass'));
+      for (const b of blades) b.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.set('#7fa64a'); o.material.flatShading = true; } });
       fl.scene.traverse(o => { if (o.isMesh) { o.material.emissive.set('#ffffff'); o.material.emissiveMap = o.material.map; o.material.emissiveIntensity = .3; } }); // holds its red at night
       mesa.updateMatrixWorld(true);
       const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
@@ -149,7 +149,8 @@ if (renderer) {
         const p = src.clone(); p.position.copy(hit.point); p.rotation.y = r; p.scale.setScalar(s); scene.add(p);
       };
       const rose = new THREE.Group(); rose.add(fit(fl.scene, .85)); // wrapped: drop() sets the clone's scale, the fit lives inside
-      drop(rose, .95, .3, 1, .3); drop(tuft, 1.05, .45, 1.2, 0);
+      drop(rose, .95, .3, 1, .3); // grass round the pup and the rose (owner 12-06: "주변에 풀 좀 심어줘"), BagaPie blades only
+      for (const [x, z, s] of [[1.05, .45, 1.2], [.8, .15, .9], [1.15, -.1, 1], [-.95, .3, 1.1], [-1.1, -.15, .9], [-.7, .65, .8], [-.4, -.75, 1], [.45, -.7, .9], [.25, .8, .7]]) drop(blades[Math.abs(Math.round(x * 7 + z * 3)) % blades.length], x, z, s * 1.6, rnd(0, 6.3));
       const pup = fit(c.scene, 1.35);
       pupWrap.add(pup); pupWrap.rotation.y = Math.PI + 1.05; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
       sleeperHead.set(pupWrap.position.x - .3, MESA_TOP + .9, pupWrap.position.z + .4);
