@@ -128,36 +128,28 @@ if (renderer) {
   let mesa, airship, props = [], sleeperHead = new THREE.Vector3(0, MESA_TOP + .55, 0);
   const pupWrap = new THREE.Group();
 
-  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote.glb'), load('assets/models/plants.glb'), load('assets/models/flowers.glb')])
+  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote.glb'), load('assets/models/plants.glb'), load('assets/models/rose.glb')])
     .then(([m, a, c, pl, fl]) => {
       mesa = fit(m.scene, MESA_H);
       scene.add(mesa);
-      // BagaPie stylized grass / plants / cacti (owner's Blender library), coloured here, dropped onto the rock or the ground
       // far buttes = big clones of his mesa out in the fog, so they read as a soft backdrop (owner 12-05: the near red clones sat behind the text)
       for (let i = 0; i < 18; i++) {
         const a = (i / 18) * Math.PI * 2 + rnd(-.12, .12), r = rnd(75, 140), c2 = mesa.clone();
         c2.scale.multiplyScalar(rnd(3, 7)); c2.position.set(Math.cos(a) * r, -.5, Math.sin(a) * r - 20); c2.rotation.y = rnd(0, 6.3); scene.add(c2);
       }
-      const tint = { Stylized_Plant_004: '#7fa64a', 'Stylized_Plant_004.001': '#f2c45a', Stylized_Cactus_003: '#5f8f45', Stylized_small_Rock_001: '#9a5a45' };
-      pl.scene.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.set(tint[o.material.name] || '#7fa64a'); o.material.flatShading = true; } });
-      const kinds = n => pl.scene.children.filter(o => o.name.startsWith(n));
-      const blades = kinds('Stylized_Grass'), flowers = kinds('Stylized_Plant'), cacti = kinds('Stylized_Cactus'), rocks = kinds('Stylized_Rock'), pebble = kinds('Stylized_small_Rock')[0];
-      const tuft = i => i % 5 === 4 ? flowers[i % flowers.length] : blades[i % blades.length]; // mostly blades, one flower in five
+      // Little-Prince staging (owner 12-06: "한두개만.. 어린왕자의 여우와 장미꽃처럼"): one Tripo rose by the pup and one grass tuft at its foot, nothing else
+      const tuft = pl.scene.children.find(o => o.name.startsWith('Stylized_Grass'));
+      tuft.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.set('#7fa64a'); o.material.flatShading = true; } });
+      fl.scene.traverse(o => { if (o.isMesh) { o.material.emissive.set('#ffffff'); o.material.emissiveMap = o.material.map; o.material.emissiveIntensity = .3; } }); // holds its red at night
       mesa.updateMatrixWorld(true);
       const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0);
-      const drop = (src, x, z, s) => {
+      const drop = (src, x, z, s, r) => {
         ray.set(new THREE.Vector3(x, 20, z), down);
-        const hit = ray.intersectObjects([mesa, groundMesh], true)[0]; if (!hit) return;
-        const p = src.clone(); p.position.copy(hit.point); p.rotation.set(0, rnd(0, 6.3), 0); p.scale.setScalar(s); scene.add(p); return p;
+        const hit = mesa && ray.intersectObject(mesa, true)[0]; if (!hit) return;
+        const p = src.clone(); p.position.copy(hit.point); p.rotation.y = r; p.scale.setScalar(s); scene.add(p);
       };
-      // only round the pup, on the rock top: four small tufts and two pebbles, set by hand (owner 12-04: the spread-out grass / stones looked messy)
-      for (const [x, z, i, s] of [[-.9, -.3, 0, 1], [.85, -.4, 1, 1], [.98, -.25, 2, .85], [-.55, .6, 1, .75], [.75, .55, 0, .8]]) drop(tuft(i), x, z, s * 2);
-      // Tripo wildflower clumps (poppy / lupine, owner 12-05: proper flowers) in place of the BagaPie flower
-      // their poppy side turned to the finale camera, lit a little from the texture itself so the colours hold at night
-      fl.scene.traverse(o => { if (o.isMesh) { o.material.emissive.set('#ffffff'); o.material.emissiveMap = o.material.map; o.material.emissiveIntensity = .3; } });
-      const bloom = new THREE.Group(); bloom.add(fit(fl.scene, .9)); // wrapped: drop() sets the clone's scale, the fit lives inside
-      for (const [x, z, s, r] of [[-1.05, .35, 1, -.5], [1.1, .4, 1, .3], [-.4, -.8, .75, -.1]]) drop(bloom, x, z, s).rotation.y = r;
-      drop(pebble, .45, .75, .12); drop(rocks[2], -1.05, .35, .1);
+      const rose = new THREE.Group(); rose.add(fit(fl.scene, .85)); // wrapped: drop() sets the clone's scale, the fit lives inside
+      drop(rose, .95, .3, 1, .3); drop(tuft, 1.05, .45, 1.2, 0);
       const pup = fit(c.scene, 1.35);
       pupWrap.add(pup); pupWrap.rotation.y = Math.PI + 1.05; pupWrap.position.set(0, MESA_TOP - .05, 0); scene.add(pupWrap);
       sleeperHead.set(pupWrap.position.x - .3, MESA_TOP + .9, pupWrap.position.z + .4);
