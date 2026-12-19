@@ -34,3 +34,8 @@ h2{margin:0 0 .3rem;font-size:clamp(1.6rem,3.2vw,2.3rem);letter-spacing:-.01em}
 .lang a:hover, .lang a[aria-current] { background: rgba(241,237,230,.09) }
 .lang a[aria-current] { color: #e07a4f }
 :lang(ko){word-break:keep-all}
+.addons{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}.addons>p{color:var(--muted);margin:.2rem 0 1.2rem}
+.addon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.addon{display:grid;gap:.35rem;align-content:start;padding:.8rem;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:rgba(241,237,230,.03)}.addon:hover{border-color:var(--accent)}
+.addon img{border-radius:10px;aspect-ratio:1;object-fit:cover}.addon span{color:var(--muted);font-size:.9rem;line-height:1.45}.addon em{font-style:normal;font-weight:800;color:var(--accent)}
+@media (max-width:760px){.addon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

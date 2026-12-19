@@ -212,6 +212,8 @@ const T = {
     `Más procesos cada día en ${IG}. Comenta en un reel si quieres que sea el próximo pack gratis.`,
     `De nouveaux making-of chaque jour sur ${IG}. Commentez un reel si vous voulez le prochain en pack gratuit.`,
     `Novos processos todo dia no ${IG}. Comente num reel se quiser o próximo como pack grátis.`],
+  'Like these packs? Meet our add-ons': ['이 팩이 마음에 드셨나요? 저희 애드온도 만나 보세요', 'このパックが気に入ったら、アドオンもどうぞ', '喜欢这些资源包？来看看我们的插件', '¿Te gustan estos packs? Conoce nuestros add-ons', 'Ces packs vous plaisent ? Découvrez nos add-ons', 'Curtiu estes packs? Conheça nossos add-ons'],
+  'Small Blender tools we built for our own work. One-time purchase on Gumroad.': ['저희 작업에 쓰려고 직접 만든 작은 블렌더 도구예요. Gumroad에서 한 번 구매하면 돼요.', '自分たちの制作のために作った小さなBlenderツールです。Gumroadで買い切りです。', '我们为自己的创作打造的小巧 Blender 工具。在 Gumroad 一次性购买。', 'Pequeñas herramientas de Blender que creamos para nuestro propio trabajo. Pago único en Gumroad.', 'De petits outils Blender créés pour notre propre travail. Achat unique sur Gumroad.', 'Pequenas ferramentas de Blender que criamos para o nosso próprio trabalho. Compra única no Gumroad.'],
   'Home': ['홈', 'ホーム', '首页', 'Inicio', 'Accueil', 'Início'],
   'Add-ons store': ['애드온 스토어', 'アドオンストア', '插件商店', 'Tienda de add-ons', 'Boutique d\'add-ons', 'Loja de add-ons'],
 };
