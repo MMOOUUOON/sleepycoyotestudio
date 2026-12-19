@@ -1,5 +1,5 @@
-@font-face{font-family:"Noto Sans KR";src:url(fonts/noto-kr.woff2) format("woff2");font-weight:100 900;unicode-range:U+AC00-D7A3;font-display:swap}
-:root{color-scheme:dark;--bg:#0d131d;--ink:#f1ede6;--muted:#a3adb9;--line:rgba(241,237,230,.14);--accent:#e07a4f;font-family:"Segoe UI","Noto Sans KR","Hiragino Sans","Yu Gothic","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+@font-face{font-family:"SC Sans";src:url(fonts/sc-sans-kr.woff2) format("woff2");font-weight:45 920;unicode-range:U+AC00-D7A3;font-display:swap}
+:root{color-scheme:dark;--bg:#0d131d;--ink:#f1ede6;--muted:#a3adb9;--line:rgba(241,237,230,.14);--accent:#e07a4f;font-family:"Segoe UI","SC Sans","Hiragino Sans","Yu Gothic","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
 *{box-sizing:border-box}body{margin:0;line-height:1.6}a{color:inherit}img{display:block;max-width:100%;height:auto}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:1rem clamp(1.2rem,4vw,3rem)}

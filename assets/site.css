@@ -1,8 +1,15 @@
 @font-face {
-  /* Korean glyphs only (subset of Noto Sans KR, OFL): re-run pyftsubset if Korean copy changes */
-  font-family: "Noto Sans KR";
-  src: url(fonts/noto-kr.woff2) format("woff2");
-  font-weight: 100 900;
+  /* Korean glyphs only, subset by src/fonts.py: "SC Sans" = Pretendard (OFL, renamed as its RFN requires), Black Han Sans for headlines */
+  font-family: "SC Sans";
+  src: url(fonts/sc-sans-kr.woff2) format("woff2");
+  font-weight: 45 920;
+  unicode-range: U+AC00-D7A3;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Black Han Sans";
+  src: url(fonts/black-han-sans.woff2) format("woff2");
   unicode-range: U+AC00-D7A3;
   font-display: swap;
 }
@@ -21,7 +28,7 @@
   --muted: #bdc7d4;
   --accent: #e07a4f;
   --line: rgba(255, 255, 255, .11);
-  --sans: -apple-system, "SF Pro Text", "Segoe UI", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --sans: -apple-system, "SF Pro Text", "Segoe UI", "SC Sans", "Hiragino Sans", "Yu Gothic", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --gutter: clamp(1.25rem, 4.5vw, 5rem);
   --gap: clamp(1rem, 2.3svh, 1.5rem);
   --pill-height: 2.875rem;
@@ -481,5 +488,7 @@ h1 span { display: block }
 .lang a[aria-current] { color: #e07a4f }
 
 /* Korean, Japanese and Chinese headlines: Anton has no CJK, so use the heavy sans instead */
-:lang(ko) .display, :lang(ja) .display, :lang(zh) .display { font-weight: 900; font-synthesis: none; letter-spacing: -.02em; line-height: 1.12 } /* no faux-bold Anton on Latin words */
+:lang(ja) .display, :lang(zh) .display { font-weight: 900; font-synthesis: none; letter-spacing: -.02em; line-height: 1.12 } /* no faux-bold Anton on Latin words */
 :lang(ko) { word-break: keep-all }
+/* Korean headlines: Black Han Sans is a narrow poster face like Anton, so both stay at their one weight */
+:lang(ko) .display { font-family: Anton, "Black Han Sans", var(--sans); letter-spacing: -.01em; line-height: 1.12 }

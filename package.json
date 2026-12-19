@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "esbuild src/app.js --bundle --minify --format=esm --outfile=assets/app.js && node src/i18n.mjs",
-    "fonts": "pyftsubset C:/Windows/Fonts/NotoSansKR-VF.ttf --text-file=src/ko-chars.txt --text=\" .,!?\" --flavor=woff2 --layout-features=* --output-file=assets/fonts/noto-kr.woff2",
+    "fonts": "python src/fonts.py PretendardVariable.ttf BlackHanSans-Regular.ttf",
     "indexnow": "node src/indexnow.mjs"
   },
   "repository": {

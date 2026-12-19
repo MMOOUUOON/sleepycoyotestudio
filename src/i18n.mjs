@@ -272,7 +272,7 @@ for (const page of PAGES) {
     writeFileSync(dir + 'index.html', out);
   }
 }
-// Hangul used by the Korean pages: the Noto Sans KR subset must cover exactly these (npm run fonts)
+// Hangul used by the Korean pages: the Korean font subsets must cover exactly these (src/fonts.py)
 writeFileSync('src/ko-chars.txt', [...chars].sort().join(''));
 
 // sitemap: every language version, each listing its siblings
