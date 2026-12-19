@@ -481,5 +481,5 @@ h1 span { display: block }
 .lang a[aria-current] { color: #e07a4f }
 
 /* Korean, Japanese and Chinese headlines: Anton has no CJK, so use the heavy sans instead */
-:lang(ko) .display, :lang(ja) .display, :lang(zh) .display { font-weight: 900; letter-spacing: -.02em; line-height: 1.12 }
+:lang(ko) .display, :lang(ja) .display, :lang(zh) .display { font-weight: 900; font-synthesis: none; letter-spacing: -.02em; line-height: 1.12 } /* no faux-bold Anton on Latin words */
 :lang(ko) { word-break: keep-all }
