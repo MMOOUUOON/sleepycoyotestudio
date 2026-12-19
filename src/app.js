@@ -13,7 +13,8 @@ $('#year').textContent = new Date().getFullYear();
 
 // ---------- manifesto words light up with scroll (works without WebGL) ----------
 const scrub = $('#scrub');
-scrub.innerHTML = scrub.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+// word spans for the scroll reveal; Segmenter also splits Chinese and Japanese, which have no spaces
+scrub.innerHTML = [...new Intl.Segmenter(document.documentElement.lang, { granularity: 'word' }).segment(scrub.textContent)].map(({ segment, isWordLike }) => isWordLike ? `<span class="w">${segment}</span>` : segment).join('');
 const words = [...scrub.querySelectorAll('.w')];
 const progressOf = el => { const r = el.getBoundingClientRect(); return clamp01(-r.top / (r.height - innerHeight)); };
 
@@ -132,7 +133,7 @@ if (renderer) {
   const stir = () => { if (!stirAct || stirAct.isRunning()) return; stirAct.reset().play(); sleepAct.crossFadeTo(stirAct, .6, false); };
   const lanternLight = new THREE.PointLight('#ffa552', 5, 7, 1.6);
 
-  Promise.all([load('assets/models/mesa.glb'), load('assets/models/airship.glb'), load('assets/models/coyote-rig.glb'), load('assets/models/plants.glb'), load('assets/models/rose.glb'), load('assets/models/saguaro.glb'), load('assets/models/pear.glb'), load('assets/models/lantern.glb')])
+  Promise.all([load('/assets/models/mesa.glb'), load('/assets/models/airship.glb'), load('/assets/models/coyote-rig.glb'), load('/assets/models/plants.glb'), load('/assets/models/rose.glb'), load('/assets/models/saguaro.glb'), load('/assets/models/pear.glb'), load('/assets/models/lantern.glb')])
     .then(([m, a, c, pl, fl, sg, pp, ln]) => {
       mesa = fit(m.scene, MESA_H);
       scene.add(mesa);

@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "esbuild src/app.js --bundle --minify --format=esm --outfile=assets/app.js"
+    "build": "esbuild src/app.js --bundle --minify --format=esm --outfile=assets/app.js && node src/i18n.mjs",
+    "fonts": "pyftsubset C:/Windows/Fonts/NotoSansKR-VF.ttf --text-file=src/ko-chars.txt --text=\" .,!?\" --flavor=woff2 --layout-features=* --output-file=assets/fonts/noto-kr.woff2"
   },
   "repository": {
     "type": "git",

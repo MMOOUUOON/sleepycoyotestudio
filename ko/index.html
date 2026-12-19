@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Sleepy Coyote Studio의 블렌더 팁과 애드온. 매일 올라오는 지오메트리 노드 팁과 ShapeForge, Painterly Filter, Pass Extract, Jibung. 스팀펑크 방치형 RPG 기어하트도 만들어요."><meta name="theme-color" content="#0d131d"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data: https://hits.sh; media-src 'self'; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests"><title>Sleepy Coyote Studio | 블렌더 팁 &amp; 애드온</title>
+<link rel="canonical" href="https://sleepycoyote.com/ko/"><meta property="og:type" content="website"><meta property="og:site_name" content="Sleepy Coyote Studio"><meta property="og:title" content="Sleepy Coyote Studio | 블렌더 팁 &amp; 애드온"><meta property="og:description" content="매일 올리는 블렌더 지오메트리 노드 팁과 직접 만든 애드온: ShapeForge, Painterly Filter, Pass Extract, Jibung."><meta property="og:url" content="https://sleepycoyote.com/ko/"><meta property="og:image" content="https://sleepycoyote.com/assets/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="잠들기엔 너무 재밌는 게임. 달빛 아래 붉은 메사 위에서 코요테가 자고 있어요."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sleepycoyote_st">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sleepy Coyote Studio","url":"https://sleepycoyote.com/","logo":"https://sleepycoyote.com/assets/sc-logo.webp","sameAs":["https://sleepycoyotestudio.gumroad.com/","https://www.instagram.com/sleepycoyote.studio/","https://www.threads.net/@sleepycoyote.studio","https://x.com/sleepycoyote_st","https://www.youtube.com/channel/UCfE51bm2DZe1hSzBRjtFUAA","https://www.facebook.com/profile.php?id=61596797611639"]}</script>
+<link rel="icon" href="/assets/favicon.png"><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><!--i18n:head--><link rel="alternate" hreflang="en" href="https://sleepycoyote.com/"><link rel="alternate" hreflang="ko" href="https://sleepycoyote.com/ko/"><link rel="alternate" hreflang="ja" href="https://sleepycoyote.com/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://sleepycoyote.com/zh/"><link rel="alternate" hreflang="es" href="https://sleepycoyote.com/es/"><link rel="alternate" hreflang="fr" href="https://sleepycoyote.com/fr/"><link rel="alternate" hreflang="pt-BR" href="https://sleepycoyote.com/pt/"><link rel="alternate" hreflang="x-default" href="https://sleepycoyote.com/"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="pt_BR"><script src="/assets/lang.js"></script><!--/i18n--></head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="loader" id="loader" aria-hidden="true"><span>살금살금 들어가는 중</span></div>
+<header class="site-header"><nav class="nav" aria-label="주 메뉴"><a class="brand" href="#top"><img src="/assets/sc-mark.webp" alt="" width="256" height="225">Sleepy Coyote</a><div class="nav-links"><a href="#games">게임</a><a href="#tools">도구</a><a href="/ko/nodes/">무료 노드</a><a href="#finale">문의</a><a class="nav-cta" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">스토어</a></div><!--i18n:nav--><details class="lang"><summary aria-label="언어">KO</summary><div><a href="/" hreflang="en" lang="en">English</a><a href="/ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></div></details><!--/i18n--></nav></header>
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <p class="hero-kicker">인디 게임 &amp; 블렌더 도구</p>
+  <h1 id="hero-title" class="display"><span>잠들기엔</span><span>너무 재밌는 게임.</span></h1>
+  <p class="hero-hint">밑으로 내려보세요. 쉿, 코요테가 자고 있어요.</p>
+</section>
+
+<section class="manifesto" id="about" aria-label="스튜디오 소개">
+  <div class="sticky"><p class="scrub" id="scrub">우리는 아주 작은 인디 스튜디오예요. 밤새 머물고 싶은 세계를 만들고, 그 세계를 만드는 블렌더 도구도 직접 만들어요.</p></div>
+</section>
+
+<section class="games" id="games" aria-labelledby="games-title">
+  <div class="sticky">
+    <article class="panel game-panel">
+      <img class="app-icon" src="/assets/gearheart-icon.webp" alt="기어하트 앱 아이콘" width="512" height="512" loading="lazy">
+      <p class="label">Android 출시</p>
+      <h2 id="games-title" class="display">Gearheart</h2>
+      <p class="sub">탑을 다시 세워라</p>
+      <p class="copy">부서진 스팀펑크 하늘을 무대로 한 영웅 수집 모바일 RPG. 영웅을 모으고, 쉬는 동안에도 키우고, 끝없이 맞서 오는 탑을 올라가세요.</p>
+      <ul class="tags"><li>모바일 RPG</li><li>영웅 수집</li><li>방치형 성장</li><li>Android</li></ul>
+      <div class="shots">
+        <img src="/assets/gearheart-v3-01_titan.webp" alt="기어하트 거신 전투" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-03_summon.webp" alt="기어하트 영웅 소환 화면" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-02_airship.webp" alt="기어하트 비행선 모험 화면" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-07_defense.webp" alt="기어하트 갑판 방어전" width="1080" height="1920" loading="lazy">
+      </div>
+      <div class="cta-row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.sleepycoyote.gearheart" target="_blank" rel="noopener">Google Play에서 받기</a><a class="btn ghost" href="https://www.bilibili.com/video/BV19x1XzNEKv/" target="_blank" rel="noopener">트레일러 보기</a></div>
+      <p class="copy"><a href="/gearheart/odds/">확률 정보</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <h2 id="tools-title" class="display">우리가 쓰려고<br>만든 도구</h2>
+  <div class="tool-grid">
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/hgjxhe" target="_blank" rel="noopener"><img src="/assets/tool-shapeforge.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">ShapeForge</span><span class="tool-copy">하드 서피스 형태를 빠르게 그리고, 돌출하고, 잘라요.</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/xcjkdz" target="_blank" rel="noopener"><img src="/assets/tool-painterly.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Painterly Filter</span><span class="tool-copy">렌더를 두툼한 붓 터치의 유화로 바꿔요.</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/tbxepy" target="_blank" rel="noopener"><img src="/assets/tool-passextract.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Pass Extract</span><span class="tool-copy">노멀, AO 등 패스를 한 번에 뽑아요.</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/izvvnn" target="_blank" rel="noopener"><img src="/assets/tool-jibung.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Jibung</span><span class="tool-copy">면 하나를 기와 한옥 지붕으로 바꿔요.</span></a>
+  </div>
+</section>
+
+<section class="finale" id="finale" aria-labelledby="finale-title">
+  <div class="finale-inner" id="finale-inner">
+    <h2 id="finale-title" class="display"><span>푹 자게 두자.</span></h2>
+    <p class="copy">우리는 계속 만들고 있을게요. 기어하트는 지금 Android에서 할 수 있고, 좋은 아이디어는 언제든 환영이에요.</p>
+    <div class="cta-row"><a class="btn" href="mailto:contact@sleepycoyote.com?subject=Hello%20Sleepy%20Coyote">인사하기</a><a class="btn ghost" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">스토어 가기</a></div>
+  </div>
+  <footer class="footer"><span>© <span id="year">2026</span> Sleepy Coyote Studio</span><a href="mailto:contact@sleepycoyote.com">contact@sleepycoyote.com</a><img class="hits" src="https://hits.sh/mmoouuoon.github.io/sleepycoyotestudio.svg?view=today-total&amp;style=flat-square&amp;label=visitors%20today%20%2F%20total&amp;color=e07a4f&amp;labelColor=1b2433" alt="오늘과 전체 방문자 수" height="20" loading="lazy"><a href="https://www.instagram.com/sleepycoyote.studio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@sleepycoyote.studio" target="_blank" rel="noopener">Threads</a><a href="https://www.youtube.com/@sleepycoyote_studio" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/sleepycoyote_st" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/profile.php?id=61596797611639" target="_blank" rel="noopener">Facebook</a><a href="/gearheart/odds/">기어하트 확률 정보</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a></footer>
+</section>
+</main>
+<script type="module" src="/assets/app.js"></script></body></html>

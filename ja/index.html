@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Sleepy Coyote StudioのBlenderのヒントとアドオン。毎日のジオメトリーノードのヒントに加えて、ShapeForge、Painterly Filter、Pass Extract、Jibung。スチームパンク放置RPG「Gearheart」も開発しています。"><meta name="theme-color" content="#0d131d"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data: https://hits.sh; media-src 'self'; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests"><title>Sleepy Coyote Studio | Blenderのヒントとアドオン</title>
+<link rel="canonical" href="https://sleepycoyote.com/ja/"><meta property="og:type" content="website"><meta property="og:site_name" content="Sleepy Coyote Studio"><meta property="og:title" content="Sleepy Coyote Studio | Blenderのヒントとアドオン"><meta property="og:description" content="毎日のBlenderジオメトリーノードのヒントと、私たちが作ったアドオン：ShapeForge、Painterly Filter、Pass Extract、Jibung。"><meta property="og:url" content="https://sleepycoyote.com/ja/"><meta property="og:image" content="https://sleepycoyote.com/assets/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="眠れないほど面白いゲーム。月の下、赤いメサの上でコヨーテが眠っています。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sleepycoyote_st">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sleepy Coyote Studio","url":"https://sleepycoyote.com/","logo":"https://sleepycoyote.com/assets/sc-logo.webp","sameAs":["https://sleepycoyotestudio.gumroad.com/","https://www.instagram.com/sleepycoyote.studio/","https://www.threads.net/@sleepycoyote.studio","https://x.com/sleepycoyote_st","https://www.youtube.com/channel/UCfE51bm2DZe1hSzBRjtFUAA","https://www.facebook.com/profile.php?id=61596797611639"]}</script>
+<link rel="icon" href="/assets/favicon.png"><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><!--i18n:head--><link rel="alternate" hreflang="en" href="https://sleepycoyote.com/"><link rel="alternate" hreflang="ko" href="https://sleepycoyote.com/ko/"><link rel="alternate" hreflang="ja" href="https://sleepycoyote.com/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://sleepycoyote.com/zh/"><link rel="alternate" hreflang="es" href="https://sleepycoyote.com/es/"><link rel="alternate" hreflang="fr" href="https://sleepycoyote.com/fr/"><link rel="alternate" hreflang="pt-BR" href="https://sleepycoyote.com/pt/"><link rel="alternate" hreflang="x-default" href="https://sleepycoyote.com/"><meta property="og:locale" content="ja_JP"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="pt_BR"><script src="/assets/lang.js"></script><!--/i18n--></head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="loader" id="loader" aria-hidden="true"><span>そっとおじゃまします</span></div>
+<header class="site-header"><nav class="nav" aria-label="メイン"><a class="brand" href="#top"><img src="/assets/sc-mark.webp" alt="" width="256" height="225">Sleepy Coyote</a><div class="nav-links"><a href="#games">ゲーム</a><a href="#tools">ツール</a><a href="/ja/nodes/">無料ノード</a><a href="#finale">お問い合わせ</a><a class="nav-cta" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">ストア</a></div><!--i18n:nav--><details class="lang"><summary aria-label="言語">JA</summary><div><a href="/" hreflang="en" lang="en">English</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></div></details><!--/i18n--></nav></header>
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <p class="hero-kicker">インディーゲーム &amp; Blenderツール</p>
+  <h1 id="hero-title" class="display"><span>眠れないほど</span><span>面白いゲーム。</span></h1>
+  <p class="hero-hint">スクロールしてみて。しーっ、コヨーテが寝ています。</p>
+</section>
+
+<section class="manifesto" id="about" aria-label="スタジオについて">
+  <div class="sticky"><p class="scrub" id="scrub">私たちは小さなインディースタジオです。夜更かししたくなる世界と、それを作るためのBlenderツールを作っています。</p></div>
+</section>
+
+<section class="games" id="games" aria-labelledby="games-title">
+  <div class="sticky">
+    <article class="panel game-panel">
+      <img class="app-icon" src="/assets/gearheart-icon.webp" alt="Gearheartのアプリアイコン" width="512" height="512" loading="lazy">
+      <p class="label">Androidで配信中</p>
+      <h2 id="games-title" class="display">Gearheart</h2>
+      <p class="sub">塔を再建せよ</p>
+      <p class="copy">壊れたスチームパンクの空を舞台にした、ヒーロー収集型モバイルRPG。ヒーローを集め、休んでいる間も育て、決して手加減しない塔を登ろう。</p>
+      <ul class="tags"><li>モバイルRPG</li><li>ヒーロー収集</li><li>放置育成</li><li>Android</li></ul>
+      <div class="shots">
+        <img src="/assets/gearheart-v3-01_titan.webp" alt="Gearheartの巨神バトル" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-03_summon.webp" alt="Gearheartのヒーロー召喚画面" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-02_airship.webp" alt="Gearheartの飛行船冒険画面" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-07_defense.webp" alt="Gearheartの甲板防衛バトル" width="1080" height="1920" loading="lazy">
+      </div>
+      <div class="cta-row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.sleepycoyote.gearheart" target="_blank" rel="noopener">Google Play で手に入れよう</a><a class="btn ghost" href="https://www.bilibili.com/video/BV19x1XzNEKv/" target="_blank" rel="noopener">トレーラーを見る</a></div>
+      <p class="copy"><a href="/gearheart/odds/">提供割合</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <h2 id="tools-title" class="display">自分たちのために<br>作ったツール</h2>
+  <div class="tool-grid">
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/hgjxhe" target="_blank" rel="noopener"><img src="/assets/tool-shapeforge.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">ShapeForge</span><span class="tool-copy">ハードサーフェスの形を素早く描き、押し出し、カット。</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/xcjkdz" target="_blank" rel="noopener"><img src="/assets/tool-painterly.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Painterly Filter</span><span class="tool-copy">レンダーを厚塗りの油絵風に。</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/tbxepy" target="_blank" rel="noopener"><img src="/assets/tool-passextract.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Pass Extract</span><span class="tool-copy">ノーマルやAOなどのパスをワンクリックで書き出し。</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/izvvnn" target="_blank" rel="noopener"><img src="/assets/tool-jibung.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Jibung</span><span class="tool-copy">1枚の面を瓦葺きの韓屋の屋根に。</span></a>
+  </div>
+</section>
+
+<section class="finale" id="finale" aria-labelledby="finale-title">
+  <div class="finale-inner" id="finale-inner">
+    <h2 id="finale-title" class="display"><span>寝かせてあげて。</span></h2>
+    <p class="copy">私たちは作り続けます。GearheartはAndroidで配信中。良いアイデアはいつでも大歓迎です。</p>
+    <div class="cta-row"><a class="btn" href="mailto:contact@sleepycoyote.com?subject=Hello%20Sleepy%20Coyote">メールする</a><a class="btn ghost" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">ストアへ</a></div>
+  </div>
+  <footer class="footer"><span>© <span id="year">2026</span> Sleepy Coyote Studio</span><a href="mailto:contact@sleepycoyote.com">contact@sleepycoyote.com</a><img class="hits" src="https://hits.sh/mmoouuoon.github.io/sleepycoyotestudio.svg?view=today-total&amp;style=flat-square&amp;label=visitors%20today%20%2F%20total&amp;color=e07a4f&amp;labelColor=1b2433" alt="本日と累計の訪問者数" height="20" loading="lazy"><a href="https://www.instagram.com/sleepycoyote.studio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@sleepycoyote.studio" target="_blank" rel="noopener">Threads</a><a href="https://www.youtube.com/@sleepycoyote_studio" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/sleepycoyote_st" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/profile.php?id=61596797611639" target="_blank" rel="noopener">Facebook</a><a href="/gearheart/odds/">Gearheart 提供割合</a><a href="/privacy/">プライバシー</a><a href="/terms/">利用規約</a></footer>
+</section>
+</main>
+<script type="module" src="/assets/app.js"></script></body></html>

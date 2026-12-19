@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Sleepy Coyote Studio 的 Blender 技巧与插件：每日几何节点技巧，以及 ShapeForge、Painterly Filter、Pass Extract 和 Jibung。我们还制作了蒸汽朋克放置 RPG《Gearheart》。"><meta name="theme-color" content="#0d131d"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data: https://hits.sh; media-src 'self'; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests"><title>Sleepy Coyote Studio | Blender 技巧与插件</title>
+<link rel="canonical" href="https://sleepycoyote.com/zh/"><meta property="og:type" content="website"><meta property="og:site_name" content="Sleepy Coyote Studio"><meta property="og:title" content="Sleepy Coyote Studio | Blender 技巧与插件"><meta property="og:description" content="每日 Blender 几何节点技巧，以及我们制作的插件：ShapeForge、Painterly Filter、Pass Extract、Jibung。"><meta property="og:url" content="https://sleepycoyote.com/zh/"><meta property="og:image" content="https://sleepycoyote.com/assets/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="好玩到睡不着的游戏。月光下，一只郊狼睡在红色台地上。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sleepycoyote_st">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sleepy Coyote Studio","url":"https://sleepycoyote.com/","logo":"https://sleepycoyote.com/assets/sc-logo.webp","sameAs":["https://sleepycoyotestudio.gumroad.com/","https://www.instagram.com/sleepycoyote.studio/","https://www.threads.net/@sleepycoyote.studio","https://x.com/sleepycoyote_st","https://www.youtube.com/channel/UCfE51bm2DZe1hSzBRjtFUAA","https://www.facebook.com/profile.php?id=61596797611639"]}</script>
+<link rel="icon" href="/assets/favicon.png"><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><!--i18n:head--><link rel="alternate" hreflang="en" href="https://sleepycoyote.com/"><link rel="alternate" hreflang="ko" href="https://sleepycoyote.com/ko/"><link rel="alternate" hreflang="ja" href="https://sleepycoyote.com/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://sleepycoyote.com/zh/"><link rel="alternate" hreflang="es" href="https://sleepycoyote.com/es/"><link rel="alternate" hreflang="fr" href="https://sleepycoyote.com/fr/"><link rel="alternate" hreflang="pt-BR" href="https://sleepycoyote.com/pt/"><link rel="alternate" hreflang="x-default" href="https://sleepycoyote.com/"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="pt_BR"><script src="/assets/lang.js"></script><!--/i18n--></head><body>
+<a class="skip" href="#main">跳到正文</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="loader" id="loader" aria-hidden="true"><span>蹑手蹑脚进来中</span></div>
+<header class="site-header"><nav class="nav" aria-label="主导航"><a class="brand" href="#top"><img src="/assets/sc-mark.webp" alt="" width="256" height="225">Sleepy Coyote</a><div class="nav-links"><a href="#games">游戏</a><a href="#tools">工具</a><a href="/zh/nodes/">免费节点</a><a href="#finale">联系</a><a class="nav-cta" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">商店</a></div><!--i18n:nav--><details class="lang"><summary aria-label="语言">ZH</summary><div><a href="/" hreflang="en" lang="en">English</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></div></details><!--/i18n--></nav></header>
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <p class="hero-kicker">独立游戏 &amp; Blender 工具</p>
+  <h1 id="hero-title" class="display"><span>好玩到</span><span>睡不着。</span></h1>
+  <p class="hero-hint">往下滑吧。嘘，它正在睡觉。</p>
+</section>
+
+<section class="manifesto" id="about" aria-label="关于工作室">
+  <div class="sticky"><p class="scrub" id="scrub">我们是一家小小的独立工作室。我们打造让人想熬夜流连的世界，也制作搭建这些世界的 Blender 工具。</p></div>
+</section>
+
+<section class="games" id="games" aria-labelledby="games-title">
+  <div class="sticky">
+    <article class="panel game-panel">
+      <img class="app-icon" src="/assets/gearheart-icon.webp" alt="Gearheart 应用图标" width="512" height="512" loading="lazy">
+      <p class="label">Android 版现已上线</p>
+      <h2 id="games-title" class="display">Gearheart</h2>
+      <p class="sub">重建高塔</p>
+      <p class="copy">一款以破碎的蒸汽朋克天空为舞台的英雄收集手游 RPG。招募英雄，休息时也能成长，攀登一座永不停歇反击的高塔。</p>
+      <ul class="tags"><li>手游 RPG</li><li>英雄收集</li><li>放置成长</li><li>Android</li></ul>
+      <div class="shots">
+        <img src="/assets/gearheart-v3-01_titan.webp" alt="Gearheart 巨像之战" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-03_summon.webp" alt="Gearheart 英雄召唤界面" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-02_airship.webp" alt="Gearheart 飞艇冒险界面" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-07_defense.webp" alt="Gearheart 甲板防御战" width="1080" height="1920" loading="lazy">
+      </div>
+      <div class="cta-row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.sleepycoyote.gearheart" target="_blank" rel="noopener">在 Google Play 上获取</a><a class="btn ghost" href="https://www.bilibili.com/video/BV19x1XzNEKv/" target="_blank" rel="noopener">观看预告片</a></div>
+      <p class="copy"><a href="/gearheart/odds/">概率公示</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <h2 id="tools-title" class="display">为自己<br>打造的工具</h2>
+  <div class="tool-grid">
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/hgjxhe" target="_blank" rel="noopener"><img src="/assets/tool-shapeforge.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">ShapeForge</span><span class="tool-copy">快速绘制、挤出和切割硬表面造型。</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/xcjkdz" target="_blank" rel="noopener"><img src="/assets/tool-painterly.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Painterly Filter</span><span class="tool-copy">把渲染图变成笔触厚重的油画。</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/tbxepy" target="_blank" rel="noopener"><img src="/assets/tool-passextract.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Pass Extract</span><span class="tool-copy">一键导出法线、AO 等通道。</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/izvvnn" target="_blank" rel="noopener"><img src="/assets/tool-jibung.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Jibung</span><span class="tool-copy">把一个面变成铺瓦的韩屋屋顶。</span></a>
+  </div>
+</section>
+
+<section class="finale" id="finale" aria-labelledby="finale-title">
+  <div class="finale-inner" id="finale-inner">
+    <h2 id="finale-title" class="display"><span>让它睡吧。</span></h2>
+    <p class="copy">我们会继续努力。Gearheart 现已登陆 Android，也随时欢迎好点子。</p>
+    <div class="cta-row"><a class="btn" href="mailto:contact@sleepycoyote.com?subject=Hello%20Sleepy%20Coyote">打个招呼</a><a class="btn ghost" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">前往商店</a></div>
+  </div>
+  <footer class="footer"><span>© <span id="year">2026</span> Sleepy Coyote Studio</span><a href="mailto:contact@sleepycoyote.com">contact@sleepycoyote.com</a><img class="hits" src="https://hits.sh/mmoouuoon.github.io/sleepycoyotestudio.svg?view=today-total&amp;style=flat-square&amp;label=visitors%20today%20%2F%20total&amp;color=e07a4f&amp;labelColor=1b2433" alt="今日及累计访客数" height="20" loading="lazy"><a href="https://www.instagram.com/sleepycoyote.studio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@sleepycoyote.studio" target="_blank" rel="noopener">Threads</a><a href="https://www.youtube.com/@sleepycoyote_studio" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/sleepycoyote_st" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/profile.php?id=61596797611639" target="_blank" rel="noopener">Facebook</a><a href="/gearheart/odds/">Gearheart 概率公示</a><a href="/privacy/">隐私</a><a href="/terms/">条款</a></footer>
+</section>
+</main>
+<script type="module" src="/assets/app.js"></script></body></html>

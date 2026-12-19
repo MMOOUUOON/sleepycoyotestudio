@@ -2,17 +2,17 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Blender tips and add-ons from Sleepy Coyote Studio: daily Geometry Nodes tips, plus ShapeForge, Painterly Filter, Pass Extract and Jibung. We also make Gearheart, a steampunk idle RPG."><meta name="theme-color" content="#0d131d"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data: https://hits.sh; media-src 'self'; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests"><title>Sleepy Coyote Studio | Blender Tips &amp; Add-ons</title>
 <link rel="canonical" href="https://sleepycoyote.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Sleepy Coyote Studio"><meta property="og:title" content="Sleepy Coyote Studio | Blender Tips &amp; Add-ons"><meta property="og:description" content="Daily Blender Geometry Nodes tips and the add-ons we make: ShapeForge, Painterly Filter, Pass Extract, Jibung."><meta property="og:url" content="https://sleepycoyote.com/"><meta property="og:image" content="https://sleepycoyote.com/assets/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Games too good to sleep on. A coyote sleeps on a red mesa under the moon."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sleepycoyote_st">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sleepy Coyote Studio","url":"https://sleepycoyote.com/","logo":"https://sleepycoyote.com/assets/sc-logo.webp","sameAs":["https://sleepycoyotestudio.gumroad.com/","https://www.instagram.com/sleepycoyote.studio/","https://www.threads.net/@sleepycoyote.studio","https://x.com/sleepycoyote_st","https://www.youtube.com/channel/UCfE51bm2DZe1hSzBRjtFUAA","https://www.facebook.com/profile.php?id=61596797611639"]}</script>
-<link rel="icon" href="assets/favicon.png"><link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"></head><body>
+<link rel="icon" href="assets/favicon.png"><link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css"><!--i18n:head--><link rel="alternate" hreflang="en" href="https://sleepycoyote.com/"><link rel="alternate" hreflang="ko" href="https://sleepycoyote.com/ko/"><link rel="alternate" hreflang="ja" href="https://sleepycoyote.com/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://sleepycoyote.com/zh/"><link rel="alternate" hreflang="es" href="https://sleepycoyote.com/es/"><link rel="alternate" hreflang="fr" href="https://sleepycoyote.com/fr/"><link rel="alternate" hreflang="pt-BR" href="https://sleepycoyote.com/pt/"><link rel="alternate" hreflang="x-default" href="https://sleepycoyote.com/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="pt_BR"><script src="/assets/lang.js"></script><!--/i18n--></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="loader" id="loader" aria-hidden="true"><span>Tiptoeing in</span></div>
-<header class="site-header"><nav class="nav" aria-label="Main"><a class="brand" href="#top"><img src="assets/sc-mark.webp" alt="" width="256" height="225">Sleepy Coyote</a><div class="nav-links"><a href="#games">Games</a><a href="#tools">Tools</a><a href="./nodes/">Free Nodes</a><a href="#finale">Contact</a><a class="nav-cta" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">Store</a></div></nav></header>
+<header class="site-header"><nav class="nav" aria-label="Main"><a class="brand" href="#top"><img src="assets/sc-mark.webp" alt="" width="256" height="225">Sleepy Coyote</a><div class="nav-links"><a href="#games">Games</a><a href="#tools">Tools</a><a href="./nodes/">Free Nodes</a><a href="#finale">Contact</a><a class="nav-cta" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">Store</a></div><!--i18n:nav--><details class="lang"><summary aria-label="Language">EN</summary><div><a href="/" hreflang="en" lang="en" aria-current="page">English</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></div></details><!--/i18n--></nav></header>
 <main id="main">
 
 <section class="hero" id="top" aria-labelledby="hero-title">
   <p class="hero-kicker">Indie games &amp; Blender tools</p>
   <h1 id="hero-title" class="display"><span>Games too good</span><span>to sleep on.</span></h1>
-  <p class="hero-hint" lang="ko">밑으로 내려보세요. 쉿, 코요테가 자고 있어요.</p>
+  <p class="hero-hint">Keep scrolling. Quietly, he's asleep.</p>
 </section>
 
 <section class="manifesto" id="about" aria-label="About the studio">
@@ -23,7 +23,7 @@
   <div class="sticky">
     <article class="panel game-panel">
       <img class="app-icon" src="assets/gearheart-icon.webp" alt="Gearheart app icon" width="512" height="512" loading="lazy">
-      <p class="label">Now building</p>
+      <p class="label">Out now on Android</p>
       <h2 id="games-title" class="display">Gearheart</h2>
       <p class="sub">Rebuild the Tower</p>
       <p class="copy">A hero-collecting mobile RPG set in a broken steampunk sky. Gather heroes, grow them while you rest, and climb a tower that never stops fighting back.</p>
@@ -34,8 +34,8 @@
         <img src="assets/gearheart-v3-02_airship.webp" alt="Gearheart airship adventure screen" width="1080" height="1920" loading="lazy">
         <img src="assets/gearheart-v3-07_defense.webp" alt="Gearheart deck defense battle" width="1080" height="1920" loading="lazy">
       </div>
-      <a class="btn" href="https://www.bilibili.com/video/BV19x1XzNEKv/" target="_blank" rel="noopener">Watch the trailer</a>
-      <p class="copy"><a href="./gearheart/odds/">확률 정보 (Odds)</a></p>
+      <div class="cta-row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.sleepycoyote.gearheart" target="_blank" rel="noopener">Get it on Google Play</a><a class="btn ghost" href="https://www.bilibili.com/video/BV19x1XzNEKv/" target="_blank" rel="noopener">Watch the trailer</a></div>
+      <p class="copy"><a href="./gearheart/odds/">Item odds</a></p>
     </article>
   </div>
 </section>
@@ -53,10 +53,10 @@
 <section class="finale" id="finale" aria-labelledby="finale-title">
   <div class="finale-inner" id="finale-inner">
     <h2 id="finale-title" class="display"><span>Let him sleep.</span></h2>
-    <p class="copy">We'll keep working. Gearheart is coming to Android, and we're always up for a good idea.</p>
+    <p class="copy">We'll keep working. Gearheart is out now on Android, and we're always up for a good idea.</p>
     <div class="cta-row"><a class="btn" href="mailto:contact@sleepycoyote.com?subject=Hello%20Sleepy%20Coyote">Say hello</a><a class="btn ghost" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">Visit the store</a></div>
   </div>
-  <footer class="footer"><span>© <span id="year">2026</span> Sleepy Coyote Studio</span><a href="mailto:contact@sleepycoyote.com">contact@sleepycoyote.com</a><img class="hits" src="https://hits.sh/mmoouuoon.github.io/sleepycoyotestudio.svg?view=today-total&amp;style=flat-square&amp;label=visitors%20today%20%2F%20total&amp;color=e07a4f&amp;labelColor=1b2433" alt="Visitors today and in total" height="20" loading="lazy"><a href="https://www.instagram.com/sleepycoyote.studio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@sleepycoyote.studio" target="_blank" rel="noopener">Threads</a><a href="https://www.youtube.com/@sleepycoyote_studio" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/sleepycoyote_st" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/profile.php?id=61596797611639" target="_blank" rel="noopener">Facebook</a><a href="./gearheart/odds/">Gearheart 확률 정보</a><a href="./privacy/">Privacy</a><a href="./terms/">Terms</a></footer>
+  <footer class="footer"><span>© <span id="year">2026</span> Sleepy Coyote Studio</span><a href="mailto:contact@sleepycoyote.com">contact@sleepycoyote.com</a><img class="hits" src="https://hits.sh/mmoouuoon.github.io/sleepycoyotestudio.svg?view=today-total&amp;style=flat-square&amp;label=visitors%20today%20%2F%20total&amp;color=e07a4f&amp;labelColor=1b2433" alt="Visitors today and in total" height="20" loading="lazy"><a href="https://www.instagram.com/sleepycoyote.studio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@sleepycoyote.studio" target="_blank" rel="noopener">Threads</a><a href="https://www.youtube.com/@sleepycoyote_studio" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/sleepycoyote_st" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/profile.php?id=61596797611639" target="_blank" rel="noopener">Facebook</a><a href="./gearheart/odds/">Gearheart odds</a><a href="./privacy/">Privacy</a><a href="./terms/">Terms</a></footer>
 </section>
 </main>
 <script type="module" src="assets/app.js"></script></body></html>

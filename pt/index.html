@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Dicas e add-ons para Blender da Sleepy Coyote Studio: dicas diárias de Geometry Nodes, além de ShapeForge, Painterly Filter, Pass Extract e Jibung. Também fazemos Gearheart, um RPG idle steampunk."><meta name="theme-color" content="#0d131d"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data: https://hits.sh; media-src 'self'; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'; upgrade-insecure-requests"><title>Sleepy Coyote Studio | Dicas e add-ons para Blender</title>
+<link rel="canonical" href="https://sleepycoyote.com/pt/"><meta property="og:type" content="website"><meta property="og:site_name" content="Sleepy Coyote Studio"><meta property="og:title" content="Sleepy Coyote Studio | Dicas e add-ons para Blender"><meta property="og:description" content="Dicas diárias de Geometry Nodes no Blender e os add-ons que criamos: ShapeForge, Painterly Filter, Pass Extract, Jibung."><meta property="og:url" content="https://sleepycoyote.com/pt/"><meta property="og:image" content="https://sleepycoyote.com/assets/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Jogos bons demais para dormir. Um coiote dorme numa mesa vermelha sob a lua."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sleepycoyote_st">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sleepy Coyote Studio","url":"https://sleepycoyote.com/","logo":"https://sleepycoyote.com/assets/sc-logo.webp","sameAs":["https://sleepycoyotestudio.gumroad.com/","https://www.instagram.com/sleepycoyote.studio/","https://www.threads.net/@sleepycoyote.studio","https://x.com/sleepycoyote_st","https://www.youtube.com/channel/UCfE51bm2DZe1hSzBRjtFUAA","https://www.facebook.com/profile.php?id=61596797611639"]}</script>
+<link rel="icon" href="/assets/favicon.png"><link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><!--i18n:head--><link rel="alternate" hreflang="en" href="https://sleepycoyote.com/"><link rel="alternate" hreflang="ko" href="https://sleepycoyote.com/ko/"><link rel="alternate" hreflang="ja" href="https://sleepycoyote.com/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://sleepycoyote.com/zh/"><link rel="alternate" hreflang="es" href="https://sleepycoyote.com/es/"><link rel="alternate" hreflang="fr" href="https://sleepycoyote.com/fr/"><link rel="alternate" hreflang="pt-BR" href="https://sleepycoyote.com/pt/"><link rel="alternate" hreflang="x-default" href="https://sleepycoyote.com/"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><script src="/assets/lang.js"></script><!--/i18n--></head><body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="loader" id="loader" aria-hidden="true"><span>Entrando na ponta dos pés</span></div>
+<header class="site-header"><nav class="nav" aria-label="Principal"><a class="brand" href="#top"><img src="/assets/sc-mark.webp" alt="" width="256" height="225">Sleepy Coyote</a><div class="nav-links"><a href="#games">Jogos</a><a href="#tools">Ferramentas</a><a href="/pt/nodes/">Nós grátis</a><a href="#finale">Contato</a><a class="nav-cta" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">Loja</a></div><!--i18n:nav--><details class="lang"><summary aria-label="Idioma">PT</summary><div><a href="/" hreflang="en" lang="en">English</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR" aria-current="page">Português</a></div></details><!--/i18n--></nav></header>
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <p class="hero-kicker">Jogos indie e ferramentas para Blender</p>
+  <h1 id="hero-title" class="display"><span>Jogos bons demais</span><span>para dormir.</span></h1>
+  <p class="hero-hint">Continue rolando. Silêncio, ele está dormindo.</p>
+</section>
+
+<section class="manifesto" id="about" aria-label="Sobre o estúdio">
+  <div class="sticky"><p class="scrub" id="scrub">Somos um pequeno estúdio indie. Criamos mundos onde você quer ficar acordado até tarde, e as ferramentas de Blender com que os fazemos.</p></div>
+</section>
+
+<section class="games" id="games" aria-labelledby="games-title">
+  <div class="sticky">
+    <article class="panel game-panel">
+      <img class="app-icon" src="/assets/gearheart-icon.webp" alt="Ícone do app Gearheart" width="512" height="512" loading="lazy">
+      <p class="label">Já disponível no Android</p>
+      <h2 id="games-title" class="display">Gearheart</h2>
+      <p class="sub">Reconstrua a Torre</p>
+      <p class="copy">Um RPG mobile de coleção de heróis num céu steampunk despedaçado. Reúna heróis, evolua-os enquanto descansa e escale uma torre que nunca para de revidar.</p>
+      <ul class="tags"><li>RPG mobile</li><li>Coleção de heróis</li><li>Progresso idle</li><li>Android</li></ul>
+      <div class="shots">
+        <img src="/assets/gearheart-v3-01_titan.webp" alt="Gearheart: batalha contra um titã" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-03_summon.webp" alt="Gearheart: tela de invocação de heróis" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-02_airship.webp" alt="Gearheart: aventura de dirigível" width="1080" height="1920" loading="lazy">
+        <img src="/assets/gearheart-v3-07_defense.webp" alt="Gearheart: defesa do convés" width="1080" height="1920" loading="lazy">
+      </div>
+      <div class="cta-row"><a class="btn" href="https://play.google.com/store/apps/details?id=com.sleepycoyote.gearheart" target="_blank" rel="noopener">Disponível no Google Play</a><a class="btn ghost" href="https://www.bilibili.com/video/BV19x1XzNEKv/" target="_blank" rel="noopener">Ver o trailer</a></div>
+      <p class="copy"><a href="/gearheart/odds/">Probabilidades</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="tools" id="tools" aria-labelledby="tools-title">
+  <h2 id="tools-title" class="display">Ferramentas<br>feitas para nós</h2>
+  <div class="tool-grid">
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/hgjxhe" target="_blank" rel="noopener"><img src="/assets/tool-shapeforge.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">ShapeForge</span><span class="tool-copy">Desenhe, extrude e corte formas hard-surface rapidamente.</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/xcjkdz" target="_blank" rel="noopener"><img src="/assets/tool-painterly.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Painterly Filter</span><span class="tool-copy">Transforme renders em pintura a óleo espessa e pincelada.</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/tbxepy" target="_blank" rel="noopener"><img src="/assets/tool-passextract.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Pass Extract</span><span class="tool-copy">Extraia normal, AO e outros passes com um clique.</span></a>
+    <a class="tool" href="https://sleepycoyotestudio.gumroad.com/l/izvvnn" target="_blank" rel="noopener"><img src="/assets/tool-jibung.webp" alt="" width="720" height="720" loading="lazy"><span class="tool-name">Jibung</span><span class="tool-copy">Transforme uma face num telhado hanok de telhas.</span></a>
+  </div>
+</section>
+
+<section class="finale" id="finale" aria-labelledby="finale-title">
+  <div class="finale-inner" id="finale-inner">
+    <h2 id="finale-title" class="display"><span>Deixe-o dormir.</span></h2>
+    <p class="copy">Vamos continuar trabalhando. Gearheart já está no Android, e estamos sempre abertos a uma boa ideia.</p>
+    <div class="cta-row"><a class="btn" href="mailto:contact@sleepycoyote.com?subject=Hello%20Sleepy%20Coyote">Diga olá</a><a class="btn ghost" href="https://sleepycoyotestudio.gumroad.com/" target="_blank" rel="noopener">Visitar a loja</a></div>
+  </div>
+  <footer class="footer"><span>© <span id="year">2026</span> Sleepy Coyote Studio</span><a href="mailto:contact@sleepycoyote.com">contact@sleepycoyote.com</a><img class="hits" src="https://hits.sh/mmoouuoon.github.io/sleepycoyotestudio.svg?view=today-total&amp;style=flat-square&amp;label=visitors%20today%20%2F%20total&amp;color=e07a4f&amp;labelColor=1b2433" alt="Visitantes hoje e no total" height="20" loading="lazy"><a href="https://www.instagram.com/sleepycoyote.studio/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@sleepycoyote.studio" target="_blank" rel="noopener">Threads</a><a href="https://www.youtube.com/@sleepycoyote_studio" target="_blank" rel="noopener">YouTube</a><a href="https://x.com/sleepycoyote_st" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/profile.php?id=61596797611639" target="_blank" rel="noopener">Facebook</a><a href="/gearheart/odds/">Probabilidades do Gearheart</a><a href="/privacy/">Privacidade</a><a href="/terms/">Termos</a></footer>
+</section>
+</main>
+<script type="module" src="/assets/app.js"></script></body></html>
