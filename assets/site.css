@@ -492,3 +492,5 @@ h1 span { display: block }
 :lang(ko) { word-break: keep-all }
 /* Korean headlines: Gasoek One, a heavy poster face; Anton and it each have one weight */
 :lang(ko) .display { font-family: Anton, "Gasoek One", var(--sans); letter-spacing: -.01em; line-height: 1.14 }
+/* CJK studio line: one heavy sans for Hangul, Latin and punctuation alike (Anton commas next to Hangul looked broken) */
+:lang(ko) .scrub, :lang(ja) .scrub, :lang(zh) .scrub { font-family: var(--sans); font-weight: 800; letter-spacing: -.03em; line-height: 1.18 }
