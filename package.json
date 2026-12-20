@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "esbuild src/app.js --bundle --minify --format=esm --outfile=assets/app.js && node src/i18n.mjs",
-    "fonts": "python src/fonts.py PretendardVariable.ttf BlackHanSans-Regular.ttf",
+    "fonts": "python src/fonts.py PretendardVariable.ttf GasoekOne-Regular.ttf",
     "indexnow": "node src/indexnow.mjs"
   },
   "repository": {

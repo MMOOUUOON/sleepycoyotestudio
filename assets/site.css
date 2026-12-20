@@ -1,5 +1,5 @@
 @font-face {
-  /* Korean glyphs only, subset by src/fonts.py: "SC Sans" = Pretendard (OFL, renamed as its RFN requires), Black Han Sans for headlines */
+  /* Korean glyphs only, subset by src/fonts.py: "SC Sans" = Pretendard (OFL, renamed as its RFN requires), Gasoek One for headlines */
   font-family: "SC Sans";
   src: url(fonts/sc-sans-kr.woff2) format("woff2");
   font-weight: 45 920;
@@ -8,8 +8,8 @@
 }
 
 @font-face {
-  font-family: "Black Han Sans";
-  src: url(fonts/black-han-sans.woff2) format("woff2");
+  font-family: "Gasoek One";
+  src: url(fonts/gasoek-one.woff2) format("woff2");
   unicode-range: U+AC00-D7A3;
   font-display: swap;
 }
@@ -490,5 +490,5 @@ h1 span { display: block }
 /* Korean, Japanese and Chinese headlines: Anton has no CJK, so use the heavy sans instead */
 :lang(ja) .display, :lang(zh) .display { font-weight: 900; font-synthesis: none; letter-spacing: -.02em; line-height: 1.12 } /* no faux-bold Anton on Latin words */
 :lang(ko) { word-break: keep-all }
-/* Korean headlines: Black Han Sans is a narrow poster face like Anton, so both stay at their one weight */
-:lang(ko) .display { font-family: Anton, "Black Han Sans", var(--sans); letter-spacing: -.01em; line-height: 1.12 }
+/* Korean headlines: Gasoek One, a heavy poster face; Anton and it each have one weight */
+:lang(ko) .display { font-family: Anton, "Gasoek One", var(--sans); letter-spacing: -.01em; line-height: 1.14 }

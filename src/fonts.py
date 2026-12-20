@@ -1,5 +1,5 @@
 """Korean web fonts: subset to the Hangul the Korean pages use (src/ko-chars.txt, written by `npm run build`).
-Run: <python with fonttools+brotli> src/fonts.py <PretendardVariable.ttf> <BlackHanSans-Regular.ttf>
+Run: <python with fonttools+brotli> src/fonts.py <PretendardVariable.ttf> <GasoekOne-Regular.ttf>
 Pretendard has a Reserved Font Name, so the subset is renamed "SC Sans" as the OFL requires for modified copies."""
 import sys
 from fontTools import subset
@@ -22,4 +22,4 @@ def build(src, out, rename=None):
     print(out, 'ok')
 
 build(sys.argv[1], 'assets/fonts/sc-sans-kr.woff2', ('Pretendard', 'SC Sans'))
-build(sys.argv[2], 'assets/fonts/black-han-sans.woff2')
+build(sys.argv[2], 'assets/fonts/gasoek-one.woff2')
