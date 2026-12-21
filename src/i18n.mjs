@@ -93,6 +93,8 @@ const T = {
   'Visit the store': ['스토어 가기', 'ストアへ', '前往商店', 'Ir a la tienda', 'Voir la boutique', 'Visitar a loja'],
   'Visitors today and in total': ['오늘과 전체 방문자 수', '本日と累計の訪問者数', '今日及累计访客数', 'Visitantes de hoy y totales', 'Visiteurs aujourd\'hui et au total', 'Visitantes hoje e no total'],
   'Gearheart odds': ['기어하트 확률 정보', 'Gearheart 提供割合', 'Gearheart 概率公示', 'Probabilidades de Gearheart', 'Probabilités Gearheart', 'Probabilidades do Gearheart'],
+  'Get all 6 on Gumroad ($0+)': ['Gumroad에서 6종 한 번에 받기 ($0+)', 'Gumroadで6つまとめて入手（$0〜）', '在 Gumroad 一次领取全部 6 个（$0 起）', 'Consigue los 6 en Gumroad ($0+)', 'Les 6 sur Gumroad (dès 0 $)', 'Pegue os 6 no Gumroad ($0+)'],
+  "Pay what you want, even $0. Grab them there and we'll let you know when new packs come out.": ['원하는 만큼 내세요. $0도 괜찮아요. 거기서 받으시면 새 팩이 나올 때 알려 드릴게요.', '価格は自由、$0でもOK。そこで受け取ると、新しいパックが出たときにお知らせします。', '随意付费，$0 也可以。在那里领取后，新包发布时我们会通知你。', 'Paga lo que quieras, incluso $0. Si los consigues allí, te avisaremos cuando salgan packs nuevos.', 'Payez ce que vous voulez, même 0 $. Récupérez-les là-bas et on vous préviendra à la sortie de nouveaux packs.', 'Pague quanto quiser, até $0. Pegando por lá, avisamos quando saírem pacotes novos.'],
   'Privacy': ['개인정보처리방침', 'プライバシー', '隐私', 'Privacidad', 'Confidentialité', 'Privacidade'],
   'Terms': ['이용약관', '利用規約', '条款', 'Términos', 'Conditions', 'Termos'],
   'Language': ['언어', '言語', '语言', 'Idioma', 'Langue', 'Idioma'],
