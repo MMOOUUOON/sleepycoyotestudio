@@ -9,18 +9,11 @@
     "fonts": "python src/fonts.py PretendardVariable.ttf GasoekOne-Regular.ttf",
     "indexnow": "node src/indexnow.mjs"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/MMOOUUOON/sleepycoyotestudio.git"
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/MMOOUUOON/sleepycoyotestudio/issues"
-  },
-  "homepage": "https://github.com/MMOOUUOON/sleepycoyotestudio#readme",
+  "homepage": "https://sleepycoyote.com/",
   "devDependencies": {
     "@fontsource/anton": "^5.3.0",
     "esbuild": "^0.28.2",
