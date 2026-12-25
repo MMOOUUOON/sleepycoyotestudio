@@ -50,7 +50,7 @@ const T = {
   "Keep scrolling. Quietly, he's asleep.": ['밑으로 내려보세요. 쉿, 코요테가 자고 있어요.', 'スクロールしてみて。しーっ、コヨーテが寝ています。', '往下滑吧。嘘，它正在睡觉。', 'Sigue bajando. Sin ruido, que está dormido.', 'Faites défiler. Doucement, il dort.', 'Continue rolando. Silêncio, ele está dormindo.'],
   'About the studio': ['스튜디오 소개', 'スタジオについて', '关于工作室', 'Sobre el estudio', 'À propos du studio', 'Sobre o estúdio'],
   "A tiny studio that lights up the night. We craft worlds too good to sleep through, and hand-build the tools that shape them.": [
-    "밤을\u00a0빛내는 작은\u00a0스튜디오. 잠들\u00a0수\u00a0없는 세계를\u00a0짓고, 그\u00a0세계를\u00a0짓는 도구까지 손수\u00a0만듭니다.",
+    "밤에도 불을\u00a0켜\u00a0두는 작은\u00a0스튜디오예요. 잠이\u00a0달아나는 세계를\u00a0만들고, 거기에\u00a0쓰는 도구도 직접\u00a0만들어요.",
     "夜を照らす、小さなスタジオ。眠れなくなる世界を描き、その世界を形づくる道具まで自らの手で作ります。",
     "点亮夜晚的小小工作室。我们构筑让人不忍入睡的世界，也亲手打造塑造这些世界的工具。",
     "Un pequeño estudio que ilumina la noche. Creamos mundos que no te dejan dormir y fabricamos a mano las herramientas que les dan forma.",
@@ -83,7 +83,7 @@ const T = {
   'Turn one face into a tiled hanok roof.': ['면 하나를 기와 한옥 지붕으로 바꿔요.', '1枚の面を瓦葺きの韓屋の屋根に。', '把一个面变成铺瓦的韩屋屋顶。', 'Convierte una cara en un tejado hanok de tejas.', 'Transformez une face en toit de hanok en tuiles.', 'Transforme uma face num telhado hanok de telhas.'],
   '<span>Shh, dreaming.</span>': ['<span>쉿, 꿈꾸는 중.</span>', '<span>しっ、夢の中。</span>', '<span>嘘，正在做梦。</span>', '<span>Shh, está soñando.</span>', '<span>Chut, il rêve.</span>', '<span>Shh, sonhando.</span>'],
   "Even while he sleeps, the world keeps growing. Our games are ready to play right now. Your story could be the next world. Shall we say hello?": [
-    "그가 잠든 사이에도 세계는 자라납니다. 게임은 지금 바로 플레이할 수 있어요. 당신의 이야기가 다음 세계가 될지도 몰라요. 인사 나눌까요?",
+    "코요테가 자는 동안에도 세계는 계속 넓어져요. 게임은 지금 바로 할 수 있어요. 다음 세계는 여러분 이야기에서 나올지도 몰라요. 편하게 인사해 주세요.",
     "彼が眠っている間も、世界は育ち続けます。ゲームは今すぐ遊べます。あなたの物語が、次の世界になるかもしれません。ご挨拶しませんか？",
     "在他沉睡时，世界仍在生长。我们的游戏现在就能玩。你的故事，也许就是下一个世界。来打个招呼吧？",
     "Mientras él duerme, el mundo sigue creciendo. Nuestros juegos ya se pueden jugar. Tu historia podría ser el próximo mundo. ¿Nos saludamos?",
@@ -94,7 +94,7 @@ const T = {
   'Visitors today and in total': ['오늘과 전체 방문자 수', '本日と累計の訪問者数', '今日及累计访客数', 'Visitantes de hoy y totales', 'Visiteurs aujourd\'hui et au total', 'Visitantes hoje e no total'],
   '2.0 update: Lantern Frontier': ['2.0 업데이트: 등불 개척지', '2.0アップデート：灯火の開拓地', '2.0 更新：灯火开拓地', 'Actualización 2.0: Frontera de los Faroles', 'Mise à jour 2.0 : la Frontière des Lanternes', 'Atualização 2.0: Fronteira das Lanternas'],
   'A hero-collecting mobile RPG set in a broken steampunk sky, now with a survivor mode. Grow your heroes while you rest, then lead them into the Lantern Frontier: cut through endless hordes, pick a card every level, evolve your weapon and unleash bond finishers.': [
-    '부서진 스팀펑크 하늘을 무대로 한 영웅 수집 모바일 RPG에 서바이버 모드가 더해졌어요. 쉬는 동안 영웅을 키우고, 등불 개척지로 출격해 몰려오는 적을 쓸어버리세요. 레벨마다 카드를 고르고, 무기를 진화시키고, 인연 필살기를 터뜨리세요.',
+    '부서진 스팀펑크 하늘에서 영웅을 모으는 모바일 RPG예요. 이번에 서바이버 모드가 생겼어요. 쉬는 동안 키운 영웅을 데리고 등불 개척지로 나가 몰려오는 적을 쓸어버리세요. 레벨이 오를 때마다 카드를 고르고, 무기를 진화시키고, 인연 필살기도 쓸 수 있어요.',
     '壊れたスチームパンクの空を舞台にしたヒーロー収集モバイルRPGに、サバイバーモードが加わりました。休んでいる間にヒーローを育て、灯火の開拓地へ出撃して押し寄せる敵の群れをなぎ払いましょう。レベルごとにカードを選び、武器を進化させ、絆の必殺技を放て。',
     '以破碎的蒸汽朋克天空为舞台的英雄收集手游，现在加入了幸存者模式。休息时培养英雄，然后出征灯火开拓地，扫荡汹涌而来的敌群。每次升级挑选卡牌，进化武器，释放羁绊必杀技。',
     'Un RPG móvil de colección de héroes en un cielo steampunk roto, ahora con modo survivor. Haz crecer a tus héroes mientras descansas y llévalos a la Frontera de los Faroles: arrasa hordas sin fin, elige una carta en cada nivel, evoluciona tu arma y desata remates de vínculo.',
@@ -116,7 +116,7 @@ const T = {
   '/assets/gearheart-v7-en-08_world.webp': ['/assets/gearheart-v7-ko-08_world.webp', '/assets/gearheart-v7-ja-08_world.webp', '/assets/gearheart-v7-zh-TW-08_world.webp', '/assets/gearheart-v7-en-08_world.webp', '/assets/gearheart-v7-en-08_world.webp', '/assets/gearheart-v7-en-08_world.webp'],
   'Gearheart odds': ['기어하트 확률 정보', 'Gearheart 提供割合', 'Gearheart 概率公示', 'Probabilidades de Gearheart', 'Probabilités Gearheart', 'Probabilidades do Gearheart'],
   'Get all 6 on Gumroad ($0+)': ['Gumroad에서 6종 한 번에 받기 ($0+)', 'Gumroadで6つまとめて入手（$0〜）', '在 Gumroad 一次领取全部 6 个（$0 起）', 'Consigue los 6 en Gumroad ($0+)', 'Les 6 sur Gumroad (dès 0 $)', 'Pegue os 6 no Gumroad ($0+)'],
-  "Pay what you want, even $0. Grab them there and we'll let you know when new packs come out.": ['원하는 만큼 내세요. $0도 괜찮아요. 거기서 받으시면 새 팩이 나올 때 알려 드릴게요.', '価格は自由、$0でもOK。そこで受け取ると、新しいパックが出たときにお知らせします。', '随意付费，$0 也可以。在那里领取后，新包发布时我们会通知你。', 'Paga lo que quieras, incluso $0. Si los consigues allí, te avisaremos cuando salgan packs nuevos.', 'Payez ce que vous voulez, même 0 $. Récupérez-les là-bas et on vous préviendra à la sortie de nouveaux packs.', 'Pague quanto quiser, até $0. Pegando por lá, avisamos quando saírem pacotes novos.'],
+  "Pay what you want, even $0. Grab them there and we'll let you know when new packs come out.": ['금액은 마음대로 정하세요. $0도 괜찮아요. Gumroad에서 받으시면 새 팩이 나올 때 알려 드릴게요.', '価格は自由、$0でもOK。そこで受け取ると、新しいパックが出たときにお知らせします。', '随意付费，$0 也可以。在那里领取后，新包发布时我们会通知你。', 'Paga lo que quieras, incluso $0. Si los consigues allí, te avisaremos cuando salgan packs nuevos.', 'Payez ce que vous voulez, même 0 $. Récupérez-les là-bas et on vous préviendra à la sortie de nouveaux packs.', 'Pague quanto quiser, até $0. Pegando por lá, avisamos quando saírem pacotes novos.'],
   'Privacy': ['개인정보처리방침', 'プライバシー', '隐私', 'Privacidad', 'Confidentialité', 'Privacidade'],
   'Terms': ['이용약관', '利用規約', '条款', 'Términos', 'Conditions', 'Termos'],
   'Language': ['언어', '言語', '语言', 'Idioma', 'Langue', 'Idioma'],
@@ -135,14 +135,14 @@ const T = {
   'Free downloads': ['무료 다운로드', '無料ダウンロード', '免费下载', 'Descargas gratis', 'Téléchargements gratuits', 'Downloads grátis'],
   'From illustration<br>to Geometry Nodes': ['일러스트에서<br>지오메트리 노드까지', 'イラストから<br>ジオメトリーノードへ', '从插画<br>到几何节点', 'De la ilustración<br>a Geometry Nodes', 'De l\'illustration<br>aux Geometry Nodes', 'Da ilustração<br>ao Geometry Nodes'],
   'We start from a concept illustration and rebuild the whole place in Blender with Geometry Nodes, no hand-placed houses. Here are the files. Each pack has the <strong>.blend</strong> and a <strong>PDF guide</strong> that walks through every node group, step by step.': [
-    '컨셉 일러스트에서 출발해 그 장소 전체를 블렌더 지오메트리 노드로 다시 지어요. 손으로 배치한 집은 하나도 없어요. 그 파일들을 공개해요. 팩마다 <strong>.blend</strong> 파일과 모든 노드 그룹을 단계별로 설명하는 <strong>PDF 가이드</strong>가 들어 있어요.',
+    '컨셉 일러스트에 나온 장소를 통째로 블렌더 지오메트리 노드로 만들어요. 손으로 배치한 집은 하나도 없어요. 작업한 파일은 그대로 공개해요. 팩마다 <strong>.blend</strong> 파일과 모든 노드 그룹을 단계별로 설명하는 <strong>PDF 가이드</strong>가 들어 있어요.',
     'コンセプトイラストから出発し、その場所全体をBlenderのジオメトリーノードで作り直します。手で置いた家はひとつもありません。そのファイルを公開します。各パックには<strong>.blend</strong>と、すべてのノードグループをステップごとに解説する<strong>PDFガイド</strong>が入っています。',
     '我们从一张概念插画出发，用 Blender 几何节点重建整个场景，没有一栋房子是手动摆放的。文件都在这里。每个包都包含 <strong>.blend</strong> 文件和一份逐步讲解每个节点组的 <strong>PDF 指南</strong>。',
     'Partimos de una ilustración y reconstruimos todo el lugar en Blender con Geometry Nodes, sin colocar casas a mano. Aquí tienes los archivos. Cada pack incluye el <strong>.blend</strong> y una <strong>guía PDF</strong> que recorre cada grupo de nodos paso a paso.',
     'Nous partons d\'une illustration et reconstruisons tout le lieu dans Blender avec Geometry Nodes, sans placer une seule maison à la main. Voici les fichiers. Chaque pack contient le <strong>.blend</strong> et un <strong>guide PDF</strong> qui détaille chaque groupe de nodes, pas à pas.',
     'Partimos de uma ilustração e reconstruímos o lugar inteiro no Blender com Geometry Nodes, sem nenhuma casa posicionada à mão. Aqui estão os arquivos. Cada pack traz o <strong>.blend</strong> e um <strong>guia em PDF</strong> que explica cada grupo de nós, passo a passo.'],
   "Free for learning and for your own renders, personal or commercial. Please don't resell the files as they are.": [
-    '공부용으로도, 개인·상업용 렌더에도 무료로 쓰세요. 파일을 그대로 되파는 것만은 하지 말아 주세요.',
+    '공부할 때도, 개인·상업용 렌더에도 무료로 쓰세요. 파일을 그대로 되파는 것만 하지 말아 주세요.',
     '学習にも、個人・商用の自作レンダーにも無料で使えます。ファイルをそのまま再販売するのはご遠慮ください。',
     '可免费用于学习以及个人或商业渲染。请勿原样转售这些文件。',
     'Gratis para aprender y para tus propios renders, personales o comerciales. Por favor, no revendas los archivos tal cual.',
